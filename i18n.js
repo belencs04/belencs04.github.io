@@ -24,26 +24,37 @@ const translations = {
       beyond: "Beyond",
       beyondClassroom: "Beyond Classroom",
       contact: "Contact",
-      downloadCv: "Download CV"
+      downloadCv: "Download CV",
+      recruiterView: "Recruiter view · 30s",
+      recruiterViewShort: "30s",
+      themeToggleAria: "Toggle dark mode"
     },
     hero: {
       badgePortfolio: "PORTFOLIO 2026/27",
       badgeAvailable: "AVAILABLE JUNE 2027",
-      videoBadge: "Video Introduction",
+      videoBadge: "Intro · 32s",
       videoAria: "Introduction video by Belén Cereijo Silva",
-      videoCaption: "AI avatar",
+      videoCaption: "30-second intro: Business & Data",
       name: "Belén Cereijo Silva",
       headline: "Business & Data · Strategy · Analytics · Finance",
+      rotatingWords: ["Business", "Data", "Strategy", "Finance"],
       tagline: "Bridging quantitative rigor and business strategy to drive concrete decisions.",
       smallLine: "Madrid · Open to strategy and data consulting roles in London and Spain · Available from June 2027",
       btnDownloadCv: "Download CV",
       btnLinkedIn: "LinkedIn",
+      tipEmail: "Email",
+      tipWhatsApp: "WhatsApp",
+      playBtn: "Meet me in 30s",
       stat1Number: "9.61/10",
       stat1Label: "GPA · Excellence Award",
+      stat1Back: "BA Business Administration & Data Science minor at ESIC University · Excellence Award · Honour Roll · 18 distinctions.",
       stat2Number: "Tier-1 bank",
       stat2Label: "Consulting & Advanced Analytics",
+      stat2Back: "Strategic Data Analyst Intern at Management Solutions · AWS A/B test & SME analytics · Conditional full-time offer.",
       stat3Number: "Volunteer",
-      stat3Label: "Since 2024"
+      stat3Label: "Since 2024",
+      stat3Back: "Led ESIC Learning & Service project for Santa María de la Paz shelter & DANA Valencia relief.",
+      stat3Link: "View volunteering →"
     },
     whyRb: {
       sectionTag: "Roland Berger Fit",
@@ -74,7 +85,119 @@ const translations = {
       work2Title: "Split by strength",
       work2Desc: "In team projects I usually take the lead and divide the work by each person's expertise.",
       work3Title: "Milestones, not deadlines",
-      work3Desc: "I set intermediate checkpoints so problems show up early."
+      work3Desc: "I set intermediate checkpoints so problems show up early.",
+      spectrumTitle: "Business ⟷ Data",
+      spectrumAria: "Business to Data balance slider",
+      spectrumLeft: "Business",
+      spectrumRight: "Data",
+      spectrumSweetSpot: "The sweet spot: where I work best",
+      spectrumBizFocus: "Strategy & Finance focus",
+      spectrumDataFocus: "Data, ML & Cloud focus",
+      spectrumBizTitle: "Strategy, Finance & Leadership",
+      spectrumBiz1: "One More Step D2C business plan (9.7/10) & 5-year Excel financial model",
+      spectrumBiz2: "Client digital sales & final Risk reports at Management Solutions",
+      spectrumBiz3: "Mendrugo afterwork event (96.3% attendance, €1,350 revenue)",
+      spectrumBiz4: "Advanced Excel (Microsoft Office Expert), class delegate & curriculum committee",
+      spectrumDataTitle: "Analytics, ML & Cloud",
+      spectrumData1: "AWS (S3, Athena), SQL & PySpark on millions of bank records (A/B test)",
+      spectrumData2: "Python & scikit-learn: GPA regression (R² 0.88, FastAPI) & Fraud detection (PR-AUC 0.85)",
+      spectrumData3: "Azure (AZ-900, AI-900), Power BI, Tableau & Sankey flow visualisations",
+      spectrumData4: "AI workflows with Claude, Gemini, Google Antigravity & RAG assistant"
+    },
+    journey: {
+      sectionTag: "Interactive Timeline",
+      sectionTitle: "Journey",
+      sectionSubtitle: "From Madrid to Krems and next stop 2027 — explore each stage",
+      mapLondon: "London",
+      mapMadrid: "Madrid",
+      mapKrems: "Krems",
+      mapAustria: "AUSTRIA",
+      mapSpain: "SPAIN",
+      mapUk: "UK",
+      mapFrance: "FRANCE",
+      mapGermany: "GERMANY",
+      seeMore: "See more →",
+      prevAria: "Previous stage",
+      nextAria: "Next stage",
+      stages: [
+        {
+          period: "2020 – 2022",
+          title: "Colegio Nuestra Señora de Loreto",
+          place: "Madrid · Bachillerato (Sciences)",
+          desc: "9.76/10 average and 12.63/14 in the university entrance exam (EvAU).",
+          charLabel: "Scientific track",
+          href: "#education",
+          city: "madrid",
+          route: "none",
+          acc: "backpack"
+        },
+        {
+          period: "2022",
+          title: "ESIC University · Business Administration",
+          place: "Madrid · BA Business Administration & Management",
+          desc: "9.61/10 GPA, Excellence Award, Honour Roll, 18 courses with highest distinction. Class delegate (2nd & 4th year) and curriculum committee member.",
+          charLabel: "Business Administration",
+          href: "#education",
+          city: "madrid",
+          route: "none",
+          acc: "folder"
+        },
+        {
+          period: "Jan – Jun 2025",
+          title: "Exchange at IMC Krems",
+          place: "Krems, Austria · International Exchange Semester",
+          desc: "Courses across several degree programmes: Principles of Business Data Analysis, International Financial Management, Accounting II, Doing Business Abroad.",
+          charLabel: "Exchange in Austria",
+          href: "#education",
+          city: "krems",
+          route: "madrid-krems",
+          acc: "suitcase"
+        },
+        {
+          period: "Jul 2025 – Mar 2026",
+          title: "Management Solutions",
+          place: "Madrid · Strategic Data Analyst Intern (Tier-1 Spanish Bank)",
+          desc: "Advanced Analytics & SME segment across group markets, AWS (SQL Athena & PySpark) A/B test on millions of records, and conditional full-time offer.",
+          charLabel: "Consulting internship",
+          href: "#experience",
+          city: "madrid",
+          route: "krems-madrid",
+          acc: "laptop"
+        },
+        {
+          period: "Sep – Dec 2025",
+          title: "Mendrugo Event",
+          place: "Madrid · Event Organiser",
+          desc: "Co-organised an afterwork event for the Entrepreneurship course: 96.3% attendance rate, 21.6% conversion rate and €1,350 in revenue.",
+          charLabel: "Entrepreneurship",
+          href: "#experience",
+          city: "madrid",
+          route: "none",
+          acc: "mic"
+        },
+        {
+          period: "2026/27",
+          title: "Minor in Data Science",
+          place: "ESIC University · Final Year",
+          desc: "Focused on Machine Learning & applied AI: Artificial Intelligence & Neural Networks, NLP (Chatbots), Predictive Models, Categorical Modelling, Big Data Applications II–IV.",
+          charLabel: "Data Science & ML",
+          href: "#projects",
+          city: "madrid",
+          route: "none",
+          acc: "chart"
+        },
+        {
+          period: "June 2027",
+          title: "Next stop: available June 2027 · London / Spain",
+          place: "Strategy & Data Consulting",
+          desc: "Open to graduate roles in strategy and data consulting in London and Spain starting June 2027.",
+          charLabel: "Consulting · 2027",
+          href: "#contact",
+          city: "future-both",
+          route: "madrid-london",
+          acc: "briefcase"
+        }
+      ]
     },
     values: {
       sectionTag: "Core Principles",
@@ -99,6 +222,8 @@ const translations = {
     experience: {
       sectionTitle: "Professional Experience",
       sectionSubtitle: "Impact in analytics, client work and leadership",
+      videoBadge: "Intro · 28s",
+      videoCaption: "Watch: my experience in ~30s",
       featuredBadge: "Featured Role",
       ms: {
         role: "Strategic Data Analyst Intern",
@@ -142,7 +267,7 @@ const translations = {
       sectionTag: "Recommendation",
       sectionTitle: "Recommendation Letter",
       sectionSubtitle: "Assessment from my internship supervisor at Management Solutions",
-      mainQuote: "These qualities go well beyond technical data work, and I would describe them as consulting qualities in the fullest sense: reliability under real client pressure, sound judgement about when to take initiative and when to ask, and a level of ownership that made her someone I trusted with tasks of real consequence to the project.",
+      mainQuote: "These qualities go well beyond technical data work, and I would describe them as consulting qualities in the fullest sense: <mark class=\"quote-highlight\">reliability under real client pressure</mark>, <mark class=\"quote-highlight\">sound judgement</mark> about when to take initiative and when to ask, and <mark class=\"quote-highlight\">a level of ownership</mark> that made her someone I trusted with tasks of real consequence to the project.",
       quoteTranslation: "",
       authorName: "Javier Antonio Gisbert Mariscal",
       authorRole: "Senior Data Scientist, Management Solutions · my internship supervisor",
@@ -171,6 +296,8 @@ const translations = {
     education: {
       sectionTitle: "Education & Academic Track",
       sectionSubtitle: "Excellence in business management, quantitative methods and analytical foundations",
+      videoBadge: "Intro · 24s",
+      videoCaption: "Watch: my academic track (~24s)",
       esic: {
         degree: "BA Business Administration & Management, minor in Data Science",
         institution: "ESIC University",
@@ -199,6 +326,8 @@ const translations = {
     projects: {
       sectionTitle: "Key Projects",
       sectionSubtitle: "Applied analytics, financial modelling and automation",
+      videoBadge: "Intro · 27s",
+      videoCaption: "Watch: projects & applied AI (~27s)",
       p1: {
         title: "One More Step — Final Degree Project (Business Plan)",
         desc: "Co-led a business plan for a direct-to-consumer footwear brand, <strong>graded 9.7/10</strong>. I led the financial plan, building a 5-year financial model in Excel.",
@@ -207,13 +336,16 @@ const translations = {
       fraud: {
         badge: "In progress",
         title: "Credit card fraud detection model",
-        desc: "Currently building a machine learning model to detect credit card fraud.",
-        tags: ["Python", "Machine Learning", "Classification"]
+        subtitle: "Machine Learning · ESIC, 2026",
+        desc: "Classification model on 284,807 transactions (0.17% fraud). Random Forest with <strong>0.85 PR-AUC</strong>: detects 8 out of 10 frauds with <strong>90% precision</strong> using Python, scikit-learn, cross-validation, SMOTE and hyperparameter tuning.",
+        tags: ["Python", "scikit-learn", "Classification", "SMOTE"]
       },
       p2: {
         title: "Predicting Student GPA with Machine Learning",
         subtitle: "Big Data Applications I, ESIC",
         desc: "Built a Python pipeline on a 1M-row, 42-variable dataset, covering exploratory analysis, cleaning and outlier treatment. Ran multicollinearity analysis and feature selection, trained a linear regression model (<strong>test R² of 0.88</strong>) and exposed it as a REST API using FastAPI.",
+        termLine1: "> test R² = 0.88 ✓",
+        termLine2: "> deployed with FastAPI",
         tags: ["Python", "scikit-learn", "Regression", "FastAPI"]
       },
       p3: {
@@ -226,6 +358,9 @@ const translations = {
     skills: {
       sectionTitle: "Skills & Capabilities",
       sectionSubtitle: "Technical toolset, quantitative methodologies and domain expertise",
+      filterHint: "Tip: click a highlighted skill chip to filter matching projects above.",
+      filterShowing: "Projects using",
+      clearFilter: "Clear filter",
       groupFinanceTitle: "Finance & Strategy",
       group1Title: "Programming & Data",
       group2Title: "Machine Learning & Statistics",
@@ -270,6 +405,8 @@ const translations = {
     beyond: {
       sectionTitle: "Beyond the Classroom",
       sectionSubtitle: "Initiatives, leadership and continuous curiosity outside academic coursework",
+      videoBadge: "Intro · 28s",
+      videoCaption: "Watch: beyond the classroom (~28s)",
       sub1Title: "Taking the initiative",
       sub2Title: "Using AI",
       sub3Title: "Other experiences",
@@ -310,21 +447,53 @@ const translations = {
     },
     contact: {
       sectionTitle: "Contact & Opportunities",
-      headline: "Let's talk. I'm open to graduate roles in strategy and data consulting in London and Spain, starting June 2027.",
+      bigTitle: "Let's talk",
+      videoBadge: "Intro · 12s",
+      videoCaption: "Watch: availability & contact (~12s)",
+      headline: "I'm open to graduate roles in strategy and data consulting in London and Spain, starting June 2027.",
       emailLabel: "Email",
       emailValue: "bcereijosilva@gmail.com",
+      copyEmail: "Copy email",
+      copiedEmail: "Copied ✓",
+      countdownPlural: "months until I'm available · June 2027",
+      countdownSingle: "month until I'm available · June 2027",
+      countdownNow: "Available now · June 2027",
       linkedInLabel: "LinkedIn Profile",
       linkedInBtn: "Connect on LinkedIn",
       whatsAppLabel: "WhatsApp",
       whatsAppBtn: "Message me on WhatsApp",
       cvSectionTitle: "Curriculum Vitae",
-      downloadActiveCv: "Download CV (English - Active)",
-      downloadEnCv: "Download CV in English (PDF)",
-      downloadEsCv: "Descargar CV en Español (PDF)"
+      downloadEnCv: "CV (English)",
+      downloadEsCv: "CV (Español)"
     },
     footer: {
       rights: "Belén Cereijo Silva · 2026/2027",
-      builtWith: "Designed by me, built with an AI agent in Google Antigravity."
+      lastUpdated: "Last updated: December 2026",
+      builtWith: "Designed by me, built with an AI agent in Google Antigravity.",
+      howBuilt: "How I built this site"
+    },
+    recruiter: {
+      badge: "30-SECOND BRIEF",
+      title: "Recruiter View · Belén Cereijo Silva",
+      subtitle: "Business Administration & Data Science · Consulting Candidate",
+      closeAria: "Close recruiter view",
+      availabilityLabel: "Availability",
+      availabilityVal: "June 2027 · Madrid · Open to strategy and data consulting roles in London and Spain",
+      gpaLabel: "Academic Track & GPA",
+      gpaVal: "9.61/10 GPA (BA Business Administration + Data Science minor, ESIC University) · Excellence Award · Honour Roll · 18 distinctions · Exchange at IMC Krems (Austria)",
+      internshipLabel: "Consulting Internship",
+      internshipVal: "Management Solutions (Jul 2025 – Mar 2026) · Strategic Data Analyst Intern for a Tier-1 Spanish bank (AWS A/B test, millions of records) · Full-time offer conditional on degree completion",
+      languagesLabel: "Languages",
+      languagesVal: "Spanish (native) · English (C2) · German (beginner)",
+      skillsLabel: "Top Skills",
+      skillsList: "<span class=\"tag-pill accent-blue\">Financial modelling</span><span class=\"tag-pill accent-pink\">Advanced Excel (Expert)</span><span class=\"tag-pill accent-blue\">Python</span><span class=\"tag-pill accent-green\">SQL &amp; PySpark</span><span class=\"tag-pill accent-lilac\">ML (scikit-learn)</span><span class=\"tag-pill accent-blue\">AWS (S3, Athena)</span><span class=\"tag-pill accent-green\">Azure (AZ-900, AI-900)</span><span class=\"tag-pill accent-lilac\">A/B testing</span>",
+      btnCv: "Download CV",
+      btnLinkedIn: "LinkedIn",
+      btnEmail: "Email"
+    },
+    easter: {
+      message: "You found the hidden detail 👀 — curious people are my favourite.",
+      cta: "Let's talk →"
     }
   },
   es: {
@@ -349,26 +518,37 @@ const translations = {
       beyond: "Más allá",
       beyondClassroom: "Más allá del aula",
       contact: "Contacto",
-      downloadCv: "Descargar CV"
+      downloadCv: "Descargar CV",
+      recruiterView: "Vista recruiter · 30s",
+      recruiterViewShort: "30s",
+      themeToggleAria: "Cambiar modo oscuro"
     },
     hero: {
       badgePortfolio: "PORTFOLIO 2026/27",
       badgeAvailable: "DISPONIBLE EN JUNIO DE 2027",
-      videoBadge: "Vídeo de Introducción",
+      videoBadge: "Intro · 32 s",
       videoAria: "Vídeo de presentación de Belén Cereijo Silva",
-      videoCaption: "Avatar de IA",
+      videoCaption: "Intro en 30 s: Negocio y Datos",
       name: "Belén Cereijo Silva",
       headline: "Negocio y datos · Estrategia · Analítica · Finanzas",
+      rotatingWords: ["Negocio", "Datos", "Estrategia", "Finanzas"],
       tagline: "Uniendo el rigor cuantitativo y la estrategia de negocio para impulsar decisiones concretas.",
       smallLine: "Madrid · Abierta a consultoría estratégica y de datos en Londres y España · Disponible desde junio de 2027",
       btnDownloadCv: "Descargar CV",
       btnLinkedIn: "LinkedIn",
+      tipEmail: "Correo",
+      tipWhatsApp: "WhatsApp",
+      playBtn: "Conóceme en 30s",
       stat1Number: "9,61/10",
       stat1Label: "De media · Excellence Award",
+      stat1Back: "Grado en ADE con minor en Data Science en ESIC University · Excellence Award · Honour Roll · 18 matrículas de honor.",
       stat2Number: "Banco Tier-1",
       stat2Label: "Consultoría y Advanced Analytics",
+      stat2Back: "Strategic Data Analyst Intern en Management Solutions · A/B test en AWS y análisis pymes · Oferta indefinida condicionada.",
       stat3Number: "Voluntaria",
-      stat3Label: "Desde 2024"
+      stat3Label: "Desde 2024",
+      stat3Back: "Lideré el proyecto Aprendizaje y Servicio para Santa María de la Paz y recogida para la DANA en Valencia.",
+      stat3Link: "Ver voluntariado →"
     },
     whyRb: {
       sectionTag: "Alineación con Roland Berger",
@@ -399,7 +579,119 @@ const translations = {
       work2Title: "División por fortalezas",
       work2Desc: "En proyectos de equipo suelo asumir el liderazgo y repartir el trabajo según la especialidad de cada persona.",
       work3Title: "Hitos, no solo plazos finales",
-      work3Desc: "Fijo puntos de control intermedios para anticipar y resolver problemas a tiempo."
+      work3Desc: "Fijo puntos de control intermedios para anticipar y resolver problemas a tiempo.",
+      spectrumTitle: "Negocio ⟷ Datos",
+      spectrumAria: "Deslizador de equilibrio Negocio y Datos",
+      spectrumLeft: "Negocio",
+      spectrumRight: "Datos",
+      spectrumSweetSpot: "El punto medio: donde mejor trabajo",
+      spectrumBizFocus: "Enfoque Estrategia y Finanzas",
+      spectrumDataFocus: "Enfoque Datos, ML y Cloud",
+      spectrumBizTitle: "Estrategia, Finanzas y Liderazgo",
+      spectrumBiz1: "Plan de negocio One More Step (9,7/10) y modelo financiero a 5 años en Excel",
+      spectrumBiz2: "Informes para ventas digitales y Riesgos del cliente en Management Solutions",
+      spectrumBiz3: "Evento afterwork Mendrugo (96,3 % de asistencia, 1.350 € de ingresos)",
+      spectrumBiz4: "Excel avanzado (Microsoft Office Expert), delegada de clase y comisión de titulación",
+      spectrumDataTitle: "Analítica, ML y Cloud",
+      spectrumData1: "AWS (S3, Athena), SQL y PySpark sobre millones de registros (A/B test)",
+      spectrumData2: "Python y scikit-learn: regresión GPA (R² 0,88, FastAPI) y detección de fraude (PR-AUC 0,85)",
+      spectrumData3: "Azure (AZ-900, AI-900), Power BI, Tableau y visualizaciones Sankey",
+      spectrumData4: "Flujos con Claude, Gemini, Google Antigravity y asistente RAG"
+    },
+    journey: {
+      sectionTag: "Recorrido Interactivo",
+      sectionTitle: "Trayectoria",
+      sectionSubtitle: "De Madrid a Krems y próxima parada en 2027 — explora cada etapa",
+      mapLondon: "Londres",
+      mapMadrid: "Madrid",
+      mapKrems: "Krems",
+      mapAustria: "AUSTRIA",
+      mapSpain: "ESPAÑA",
+      mapUk: "REINO UNIDO",
+      mapFrance: "FRANCIA",
+      mapGermany: "ALEMANIA",
+      seeMore: "Ver más →",
+      prevAria: "Etapa anterior",
+      nextAria: "Siguiente etapa",
+      stages: [
+        {
+          period: "2020 – 2022",
+          title: "Colegio Nuestra Señora de Loreto",
+          place: "Madrid · Bachillerato (Ciencias)",
+          desc: "Media de 9,76/10 y 12,63/14 en la EvAU.",
+          charLabel: "Bachillerato Ciencias",
+          href: "#education",
+          city: "madrid",
+          route: "none",
+          acc: "backpack"
+        },
+        {
+          period: "2022",
+          title: "ESIC University · Administración y Dirección de Empresas",
+          place: "Madrid · Grado en ADE",
+          desc: "Media de 9,61/10, Excellence Award, Honour Roll y 18 matrículas de honor. Delegada de clase (2º y 4º) y miembro de la comisión de titulación.",
+          charLabel: "Grado en ADE",
+          href: "#education",
+          city: "madrid",
+          route: "none",
+          acc: "folder"
+        },
+        {
+          period: "Ene – Jun 2025",
+          title: "Intercambio en IMC Krems",
+          place: "Krems, Austria · Semestre de Intercambio",
+          desc: "Asignaturas de varios grados: Principles of Business Data Analysis, International Financial Management, Accounting II, Doing Business Abroad.",
+          charLabel: "Intercambio en Austria",
+          href: "#education",
+          city: "krems",
+          route: "madrid-krems",
+          acc: "suitcase"
+        },
+        {
+          period: "Jul 2025 – Mar 2026",
+          title: "Management Solutions",
+          place: "Madrid · Strategic Data Analyst Intern (Banco Tier-1)",
+          desc: "Advanced Analytics en el segmento pymes para todos los mercados del grupo, A/B test en AWS (SQL Athena y PySpark) y oferta indefinida condicionada.",
+          charLabel: "Prácticas en consultoría",
+          href: "#experience",
+          city: "madrid",
+          route: "krems-madrid",
+          acc: "laptop"
+        },
+        {
+          period: "Sep – Dic 2025",
+          title: "Evento Mendrugo",
+          place: "Madrid · Organizador de Eventos",
+          desc: "Coorganización de evento afterwork para Emprendimiento: 96,3 % de asistencia, 21,6 % de conversión y 1.350 € de ingresos.",
+          charLabel: "Emprendimiento",
+          href: "#experience",
+          city: "madrid",
+          route: "none",
+          acc: "mic"
+        },
+        {
+          period: "2026/27",
+          title: "Minor en Data Science",
+          place: "ESIC University · Último curso",
+          desc: "Centrada en Machine Learning e IA aplicada: Redes Neuronales, NLP (chatbots), Modelos Predictivos, Variables Categóricas y Big Data Applications II–IV.",
+          charLabel: "Data Science y ML",
+          href: "#projects",
+          city: "madrid",
+          route: "none",
+          acc: "chart"
+        },
+        {
+          period: "Junio 2027",
+          title: "Next stop: available June 2027 · London / Spain",
+          place: "Consultoría Estratégica y de Datos",
+          desc: "Disponible a partir de junio de 2027 para posiciones graduate en consultoría estratégica y de datos en Londres y España.",
+          charLabel: "Consultoría · 2027",
+          href: "#contact",
+          city: "future-both",
+          route: "madrid-london",
+          acc: "briefcase"
+        }
+      ]
     },
     values: {
       sectionTag: "Principios Clave",
@@ -424,6 +716,8 @@ const translations = {
     experience: {
       sectionTitle: "Experiencia Profesional",
       sectionSubtitle: "Impacto en analítica, trabajo con clientes y liderazgo",
+      videoBadge: "Intro · 28 s",
+      videoCaption: "Ver: mi experiencia en ~30 s",
       featuredBadge: "Puesto Destacado",
       ms: {
         role: "Strategic Data Analyst Intern",
@@ -467,8 +761,8 @@ const translations = {
       sectionTag: "Recomendación",
       sectionTitle: "Carta de recomendación",
       sectionSubtitle: "Valoración de mi supervisor de prácticas en Management Solutions",
-      mainQuote: "These qualities go well beyond technical data work, and I would describe them as consulting qualities in the fullest sense: reliability under real client pressure, sound judgement about when to take initiative and when to ask, and a level of ownership that made her someone I trusted with tasks of real consequence to the project.",
-      quoteTranslation: "«Estas cualidades van mucho más allá del trabajo técnico con datos; las describiría como cualidades de consultoría en el sentido más completo: fiabilidad bajo presión real del cliente, buen criterio sobre cuándo tomar la iniciativa y cuándo preguntar, y un nivel de responsabilidad que hizo que le confiara tareas con verdadero impacto en el proyecto.»",
+      mainQuote: "These qualities go well beyond technical data work, and I would describe them as consulting qualities in the fullest sense: <mark class=\"quote-highlight\">reliability under real client pressure</mark>, <mark class=\"quote-highlight\">sound judgement</mark> about when to take initiative and when to ask, and <mark class=\"quote-highlight\">a level of ownership</mark> that made her someone I trusted with tasks of real consequence to the project.",
+      quoteTranslation: "«Estas cualidades van mucho más allá del trabajo técnico con datos; las describiría como cualidades de consultoría en el sentido más completo: <mark class=\"quote-highlight\">fiabilidad bajo presión real del cliente</mark>, <mark class=\"quote-highlight\">buen criterio</mark> sobre cuándo tomar la iniciativa y cuándo preguntar, y <mark class=\"quote-highlight\">un nivel de responsabilidad</mark> que hizo que le confiara tareas con verdadero impacto en el proyecto.»",
       authorName: "Javier Antonio Gisbert Mariscal",
       authorRole: "Senior Data Scientist, Management Solutions · mi supervisor durante las prácticas",
       evalLabel: "Destacado en mi evaluación final",
@@ -496,6 +790,8 @@ const translations = {
     education: {
       sectionTitle: "Educación y Trayectoria Académica",
       sectionSubtitle: "Excelencia en gestión empresarial, métodos cuantitativos y fundamentos analíticos",
+      videoBadge: "Intro · 24 s",
+      videoCaption: "Ver: trayectoria académica (~24 s)",
       esic: {
         degree: "Grado en Administración y Dirección de Empresas con minor en Data Science",
         institution: "ESIC University",
@@ -524,6 +820,8 @@ const translations = {
     projects: {
       sectionTitle: "Proyectos Clave",
       sectionSubtitle: "Analítica aplicada, modelos financieros y automatización",
+      videoBadge: "Intro · 27 s",
+      videoCaption: "Ver: proyectos e IA aplicada (~27 s)",
       p1: {
         title: "One More Step — Trabajo de Fin de Grado (Plan de Negocio)",
         desc: "Codirigí el plan de negocio de una marca de calzado D2C, <strong>calificado con 9,7/10</strong>. Lideré el plan financiero, con un modelo a 5 años en Excel.",
@@ -532,13 +830,16 @@ const translations = {
       fraud: {
         badge: "En curso",
         title: "Modelo de detección de fraude con tarjetas de crédito",
-        desc: "Actualmente estoy desarrollando un modelo de machine learning para detectar fraude con tarjetas de crédito.",
-        tags: ["Python", "Machine Learning", "Classification"]
+        subtitle: "Machine Learning · ESIC, 2026",
+        desc: "Modelo de clasificación sobre 284.807 transacciones (0,17 % de fraude). Random Forest con <strong>PR-AUC de 0,85</strong>: detecta 8 de cada 10 fraudes con un <strong>90 % de precisión</strong> usando Python, scikit-learn, validación cruzada, SMOTE y optimización de hiperparámetros.",
+        tags: ["Python", "scikit-learn", "Classification", "SMOTE"]
       },
       p2: {
         title: "Predicción de GPA de Estudiantes con Machine Learning",
         subtitle: "Big Data Applications I, ESIC",
         desc: "Pipeline en Python sobre un dataset de 1 millón de filas y 42 variables: análisis exploratorio, limpieza y tratamiento de outliers. Análisis de multicolinealidad, selección de variables y modelo de regresión lineal (<strong>R² de 0,88 en test</strong>), expuesto como API REST con FastAPI.",
+        termLine1: "> test R² = 0,88 ✓",
+        termLine2: "> desplegado con FastAPI",
         tags: ["Python", "scikit-learn", "Regression", "FastAPI"]
       },
       p3: {
@@ -551,6 +852,9 @@ const translations = {
     skills: {
       sectionTitle: "Habilidades y Competencias",
       sectionSubtitle: "Herramientas técnicas, metodologías cuantitativas y áreas de dominio",
+      filterHint: "Consejo: haz clic en una skill destacada para resaltar los proyectos que la usan.",
+      filterShowing: "Proyectos que usan",
+      clearFilter: "Quitar filtro",
       groupFinanceTitle: "Finanzas y Estrategia",
       group1Title: "Programación y Datos",
       group2Title: "Machine Learning y Estadística",
@@ -595,6 +899,8 @@ const translations = {
     beyond: {
       sectionTitle: "Más allá del aula",
       sectionSubtitle: "Iniciativas, liderazgo y curiosidad continua fuera del plan académico",
+      videoBadge: "Intro · 28 s",
+      videoCaption: "Ver: más allá del aula (~28 s)",
       sub1Title: "Tomando la iniciativa",
       sub2Title: "Usando la IA",
       sub3Title: "Otras experiencias",
@@ -635,21 +941,53 @@ const translations = {
     },
     contact: {
       sectionTitle: "Contacto y Oportunidades",
-      headline: "¿Hablamos? Estoy abierta a posiciones graduate en consultoría estratégica y de datos en Londres y España, a partir de junio de 2027.",
+      bigTitle: "Hablemos",
+      videoBadge: "Intro · 12 s",
+      videoCaption: "Ver: disponibilidad y contacto (~12 s)",
+      headline: "Estoy abierta a posiciones graduate en consultoría estratégica y de datos en Londres y España, a partir de junio de 2027.",
       emailLabel: "Correo Electrónico",
       emailValue: "bcereijosilva@gmail.com",
+      copyEmail: "Copiar email",
+      copiedEmail: "Copiado ✓",
+      countdownPlural: "meses para mi incorporación · junio 2027",
+      countdownSingle: "mes para mi incorporación · junio 2027",
+      countdownNow: "Disponible ya · junio 2027",
       linkedInLabel: "Perfil de LinkedIn",
       linkedInBtn: "Conectar en LinkedIn",
       whatsAppLabel: "WhatsApp",
       whatsAppBtn: "Escríbeme por WhatsApp",
       cvSectionTitle: "Curriculum Vitae",
-      downloadActiveCv: "Descargar CV (Español - Activo)",
-      downloadEnCv: "Download CV in English (PDF)",
-      downloadEsCv: "Descargar CV en Español (PDF)"
+      downloadEnCv: "CV (English)",
+      downloadEsCv: "CV (Español)"
     },
     footer: {
       rights: "Belén Cereijo Silva · 2026/2027",
-      builtWith: "Diseñada por mí, construida con un agente de IA en Google Antigravity."
+      lastUpdated: "Última actualización: diciembre de 2026",
+      builtWith: "Diseñada por mí, construida con un agente de IA en Google Antigravity.",
+      howBuilt: "Cómo construí esta web"
+    },
+    recruiter: {
+      badge: "RESUMEN EN 30 SEGUNDOS",
+      title: "Vista Recruiter · Belén Cereijo Silva",
+      subtitle: "ADE y Data Science · Candidata a Consultoría",
+      closeAria: "Cerrar vista recruiter",
+      availabilityLabel: "Disponibilidad",
+      availabilityVal: "Junio de 2027 · Madrid · Abierta a consultoría estratégica y de datos en Londres y España",
+      gpaLabel: "Nota y Trayectoria",
+      gpaVal: "9,61/10 de media (ADE + minor en Data Science, ESIC University) · Excellence Award · Honour Roll · 18 matrículas de honor · Intercambio en IMC Krems (Austria)",
+      internshipLabel: "Prácticas en Consultoría",
+      internshipVal: "Management Solutions (Jul 2025 – Mar 2026) · Strategic Data Analyst Intern para un banco español Tier-1 (A/B test en AWS, millones de registros) · Oferta indefinida condicionada a finalizar el grado",
+      languagesLabel: "Idiomas",
+      languagesVal: "Español (nativo) · Inglés (C2) · Alemán (principiante)",
+      skillsLabel: "Skills Principales",
+      skillsList: "<span class=\"tag-pill accent-blue\">Modelización financiera</span><span class=\"tag-pill accent-pink\">Excel avanzado (Expert)</span><span class=\"tag-pill accent-blue\">Python</span><span class=\"tag-pill accent-green\">SQL y PySpark</span><span class=\"tag-pill accent-lilac\">ML (scikit-learn)</span><span class=\"tag-pill accent-blue\">AWS (S3, Athena)</span><span class=\"tag-pill accent-green\">Azure (AZ-900, AI-900)</span><span class=\"tag-pill accent-lilac\">A/B testing</span>",
+      btnCv: "Descargar CV",
+      btnLinkedIn: "LinkedIn",
+      btnEmail: "Email"
+    },
+    easter: {
+      message: "Encontraste el detalle oculto 👀 — la gente curiosa es mi favorita.",
+      cta: "Hablemos →"
     }
   }
 };

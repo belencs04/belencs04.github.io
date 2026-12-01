@@ -5,12 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="meta.title">Belén Cereijo Silva | Business &amp; Data · Strategy · Analytics · Finance</title>
   <meta name="description" data-i18n-attr="content:meta.description" content="Personal portfolio of Belén Cereijo Silva. Final-year Business Administration &amp; Data Science student at ESIC University. Seeking strategy and data consulting roles in London and Spain.">
-  
-  <!-- Open Graph / Meta for LinkedIn & Social Sharing -->
+  <link rel="canonical" href="https://belencs04.github.io/">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="https://belencs04.github.io/assets/favicon.png">
+
+  <!-- Open Graph / LinkedIn & WhatsApp Sharing -->
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://belencs04.github.io/">
+  <meta property="og:site_name" content="Belén Cereijo Silva · Portfolio">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="es_ES">
   <meta property="og:title" data-i18n-attr="content:meta.title" content="Belén Cereijo Silva | Business &amp; Data · Strategy · Analytics · Finance">
-  <meta property="og:description" data-i18n-attr="content:meta.description" content="Personal portfolio of Belén Cereijo Silva. Final-year Business Administration &amp; Data Science student at ESIC University.">
-  <meta property="og:image" content="assets/avatar-poster.jpg">
+  <meta property="og:description" data-i18n-attr="content:meta.description" content="Personal portfolio of Belén Cereijo Silva. Final-year Business Administration &amp; Data Science student at ESIC University. Seeking strategy and data consulting roles in London and Spain.">
+  <meta property="og:image" content="https://belencs04.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Belén Cereijo Silva — Business & Data · Strategy · Analytics · Finance">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://belencs04.github.io/">
+  <meta name="twitter:title" data-i18n-attr="content:meta.title" content="Belén Cereijo Silva | Business &amp; Data · Strategy · Analytics · Finance">
+  <meta name="twitter:description" data-i18n-attr="content:meta.description" content="Personal portfolio of Belén Cereijo Silva. Final-year Business Administration &amp; Data Science student at ESIC University. Seeking strategy and data consulting roles in London and Spain.">
+  <meta name="twitter:image" content="https://belencs04.github.io/assets/og-image.png">
+
+  <!-- Prevent theme flash before CSS paints -->
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('belen_portfolio_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
   
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +65,7 @@
   <!-- Sticky Header & Navigation -->
   <header class="site-header" role="banner">
     <div class="container nav-container">
-      <a href="#about" class="nav-brand" aria-label="Belén Cereijo – Beyond business">
+      <a href="#hero" class="nav-brand" id="navBrand" aria-label="Belén Cereijo – Beyond business">
         <img src="assets/Logo-BCS-header.png" alt="Belén Cereijo – Beyond business" class="nav-logo" height="56">
       </a>
 
@@ -45,17 +77,31 @@
         <a href="#projects" role="tab" class="nav-link" id="tab-projects" aria-selected="false" aria-controls="tabpanel-projects" data-tab="projects" tabindex="-1" data-i18n="nav.projectsSkills">Projects &amp; Skills</a>
         <a href="#beyond" role="tab" class="nav-link" id="tab-beyond" aria-selected="false" aria-controls="tabpanel-beyond" data-tab="beyond" tabindex="-1" data-i18n="nav.beyond">Beyond</a>
         <a href="#contact" role="tab" class="nav-link" id="tab-contact" aria-selected="false" aria-controls="tabpanel-contact" data-tab="contact" tabindex="-1" data-i18n="nav.contact">Contact</a>
+        <span class="nav-tab-indicator" id="navTabIndicator" aria-hidden="true"></span>
       </nav>
 
       <div class="nav-actions">
+        <!-- Recruiter View 30s Trigger -->
+        <button type="button" class="btn-recruiter" id="recruiterViewBtn" aria-haspopup="dialog" aria-controls="recruiterModal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span class="btn-recruiter-text" data-i18n="nav.recruiterView">Recruiter view · 30s</span>
+          <span class="btn-recruiter-short" data-i18n="nav.recruiterViewShort">30s</span>
+        </button>
+
         <!-- Language Switcher EN | ES -->
         <div class="lang-selector" role="group" aria-label="Language Selector">
           <button type="button" class="lang-btn active" id="langEnBtn" aria-label="Switch to English" onclick="setLanguage('en')">EN</button>
           <button type="button" class="lang-btn" id="langEsBtn" aria-label="Cambiar a Español" onclick="setLanguage('es')">ES</button>
         </div>
 
+        <!-- Dark Mode Toggle -->
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark mode" aria-pressed="false" data-i18n-attr="aria-label:nav.themeToggleAria">
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+
         <!-- Download CV Action in Nav -->
-        <a href="assets/CV_Belen_Cereijo_EN.pdf" id="navCvBtn" class="btn btn-outline btn-sm" download aria-label="Download CV" data-i18n="nav.downloadCv">
+        <a href="assets/CV_Belen_Cereijo_EN.pdf" id="navCvBtn" class="btn btn-outline btn-sm" download="CV_Belen_Cereijo_EN.pdf" aria-label="Download CV" data-i18n-attr="aria-label:nav.downloadCv">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span data-i18n="nav.downloadCv">Download CV</span>
         </a>
@@ -65,6 +111,10 @@
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
       </div>
+    </div>
+    <!-- Thin Reading Progress Bar -->
+    <div class="reading-progress-track" aria-hidden="true">
+      <div class="reading-progress-bar" id="readingProgressBar"></div>
     </div>
   </header>
 
@@ -76,48 +126,68 @@
     <div class="tab-panel is-active" id="tabpanel-about" role="tabpanel" aria-labelledby="tab-about">
 
       <!-- =======================================================================
-           1. HERO SECTION (With Video Integration)
+           1. HERO SECTION (With Live Canvas Network, 3D Video & Flip Stats)
            ======================================================================= -->
       <section class="section hero-section" id="hero" aria-labelledby="heroTitle">
-        <div class="container">
+        <canvas class="hero-network-canvas" id="heroNetworkCanvas" aria-hidden="true"></canvas>
+        <div class="container hero-container-inner">
           <div class="hero-grid">
             
-            <!-- Hero Text Details -->
+            <!-- Hero Text Details (Name First, Aligned with Video Card Top) -->
             <div class="hero-content fade-in-element">
-              <div class="hero-badge-row">
-                <span class="section-tag blue" data-i18n="hero.badgePortfolio">PORTFOLIO 2026/27</span>
-                <span class="section-tag green" data-i18n="hero.badgeAvailable">AVAILABLE JUNE 2027</span>
+              <h1 class="hero-name hero-name-editorial" id="heroTitle">
+                <span class="hero-name-text" data-i18n="hero.name">Belén Cereijo Silva</span>
+                <span class="hero-name-underline" aria-hidden="true"></span>
+              </h1>
+              <p class="hero-headline hero-typewriter-line" aria-label="Business · Data · Strategy · Finance" data-i18n-attr="aria-label:hero.headline">
+                <span class="hero-typewriter-word" id="heroTypewriter">Business</span><span class="typewriter-cursor" aria-hidden="true">|</span>
+              </p>
+              <p class="hero-tagline" data-i18n="hero.tagline">Bridging quantitative rigor and business strategy to drive concrete decisions.</p>
+              
+              <p class="hero-small-line">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="hero.smallLine">Madrid · Open to strategy and data consulting roles in London and Spain · Available from June 2027</span>
+              </p>
+
+              <div class="hero-buttons">
+                <a href="assets/CV_Belen_Cereijo_EN.pdf" id="heroCvBtn" class="btn btn-primary" download="CV_Belen_Cereijo_EN.pdf">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span data-i18n="hero.btnDownloadCv">Download CV</span>
+                </a>
+
+                <a href="https://linkedin.com/in/belen-cereijo-silva-esic" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                  <span data-i18n="hero.btnLinkedIn">LinkedIn</span>
+                </a>
               </div>
 
-            <h1 class="hero-name" id="heroTitle" data-i18n="hero.name">Belén Cereijo Silva</h1>
-            <p class="hero-headline" data-i18n="hero.headline">Business &amp; Data · Strategy · Analytics · Finance</p>
-            <p class="hero-tagline" data-i18n="hero.tagline">Bridging quantitative rigor and business strategy to drive concrete decisions.</p>
-            
-            <p class="hero-small-line">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span data-i18n="hero.smallLine">Madrid · Open to strategy and data consulting roles in London and Spain · Available from June 2027</span>
-            </p>
-
-            <div class="hero-buttons">
-              <a href="assets/CV_Belen_Cereijo_EN.pdf" id="heroCvBtn" class="btn btn-primary" download>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span data-i18n="hero.btnDownloadCv">Download CV</span>
-              </a>
-
-              <a href="https://linkedin.com/in/belen-cereijo-silva-esic" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                <span data-i18n="hero.btnLinkedIn">LinkedIn</span>
-              </a>
+              <!-- Quick Round Contact Icons with Tooltips -->
+              <div class="hero-quick-contacts" aria-label="Quick contact links">
+                <a href="mailto:bcereijosilva@gmail.com" class="quick-icon-btn" data-tooltip="Email" data-i18n-attr="data-tooltip:hero.tipEmail,aria-label:hero.tipEmail" aria-label="Email">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </a>
+                <a href="https://wa.me/34655476612" target="_blank" rel="noopener noreferrer" class="quick-icon-btn quick-wa" data-tooltip="WhatsApp" data-i18n-attr="data-tooltip:hero.tipWhatsApp,aria-label:hero.tipWhatsApp" aria-label="WhatsApp">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.63C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.04 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.06 7.22C8.84 7.22 8.48 7.3 8.19 7.62C7.9 7.93 7.09 8.69 7.09 10.25C7.09 11.81 8.22 13.31 8.38 13.52C8.54 13.73 10.57 16.87 13.7 18.22C14.44 18.54 15.02 18.73 15.47 18.88C16.22 19.12 16.9 19.08 17.44 19C18.04 18.91 19.29 18.24 19.55 17.51C19.81 16.78 19.81 16.16 19.73 16.03C19.65 15.9 19.43 15.82 19.1 15.66C18.78 15.5 17.19 14.72 16.89 14.61C16.6 14.5 16.38 14.45 16.16 14.78C15.94 15.11 15.31 15.85 15.12 16.07C14.93 16.29 14.74 16.32 14.42 16.16C14.1 16 13.06 15.66 11.83 14.57C10.87 13.71 10.22 12.65 10.03 12.33C9.84 12.01 10.01 11.83 10.17 11.67C10.32 11.53 10.5 11.3 10.66 11.11C10.82 10.92 10.87 10.79 10.98 10.57C11.09 10.35 11.03 10.16 10.95 10C10.87 9.84 10.22 8.24 9.95 7.59C9.69 6.95 9.42 7.04 9.22 7.03C9.03 7.03 8.81 7.02 8.6 7.02L9.06 7.22Z"/></svg>
+                </a>
+                <a href="https://linkedin.com/in/belen-cereijo-silva-esic" target="_blank" rel="noopener noreferrer" class="quick-icon-btn quick-li" data-tooltip="LinkedIn" data-i18n-attr="data-tooltip:hero.btnLinkedIn,aria-label:hero.btnLinkedIn" aria-label="LinkedIn">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                </a>
+              </div>
             </div>
-          </div>
 
-          <!-- Hero Video Card (Tab 1 About: 16:9 Presentation Video) -->
-          <div class="hero-video-wrapper fade-in-element">
+          <!-- Hero Video Card (3D Tilt, Play CTA, Badges Centered Below) -->
+          <div class="hero-video-wrapper video-card-3d fade-in-element" id="heroVideoCard">
             <div class="video-container">
               <div class="video-header-badge">
                 <span class="video-pulse-dot" aria-hidden="true"></span>
-                <span data-i18n="hero.videoCaption">AI avatar</span>
+                <span data-i18n="hero.videoBadge">Intro · 32s</span>
               </div>
+              <button type="button" class="hero-video-play-btn" id="heroVideoPlayBtn" aria-label="Meet me in 30s" data-i18n-attr="aria-label:hero.playBtn">
+                <span class="hero-play-circle" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                </span>
+                <span class="hero-play-label" data-i18n="hero.playBtn">Meet me in 30s</span>
+              </button>
               <video 
                 id="video-about" 
                 class="video-player" 
@@ -132,36 +202,68 @@
                 Your browser does not support HTML5 video.
               </video>
             </div>
-            <div class="video-caption" data-i18n="hero.videoCaption">AI avatar</div>
+            <div class="hero-badge-row hero-badge-row--video">
+              <span class="section-tag blue" data-i18n="hero.badgePortfolio">PORTFOLIO 2026/27</span>
+              <span class="section-tag green" data-i18n="hero.badgeAvailable">AVAILABLE JUNE 2027</span>
+            </div>
           </div>
 
         </div>
 
-        <!-- 3 Highlights Stat Cards -->
+        <!-- 3 Highlights Flip Stat Cards -->
         <div class="hero-highlights fade-in-element">
-          <div class="stat-card card-blue">
-            <div class="stat-number" data-i18n="hero.stat1Number">9.61/10</div>
-            <div class="stat-label" data-i18n="hero.stat1Label">GPA · Excellence Award</div>
+          <!-- Card 1: GPA -->
+          <div class="stat-flip-card card-blue" tabindex="0" role="button" aria-pressed="false" aria-label="9.61/10 GPA details">
+            <div class="stat-flip-inner">
+              <div class="stat-card stat-flip-front card-blue">
+                <div class="stat-number counter-value" data-counter-target="9.61" data-counter-decimals="2" data-counter-suffix="/10" data-i18n="hero.stat1Number">9.61/10</div>
+                <div class="stat-label" data-i18n="hero.stat1Label">GPA · Excellence Award</div>
+                <span class="stat-flip-hint" aria-hidden="true">↻</span>
+              </div>
+              <div class="stat-card stat-flip-back card-blue">
+                <p class="stat-back-text" data-i18n="hero.stat1Back">BA Business Administration &amp; Data Science minor at ESIC University · Excellence Award · Honour Roll · 18 distinctions.</p>
+              </div>
+            </div>
           </div>
-          <div class="stat-card card-pink">
-            <div class="stat-number" data-i18n="hero.stat2Number">Tier-1 bank</div>
-            <div class="stat-label" data-i18n="hero.stat2Label">Consulting & Advanced Analytics</div>
+
+          <!-- Card 2: Consulting -->
+          <div class="stat-flip-card card-pink" tabindex="0" role="button" aria-pressed="false" aria-label="Management Solutions consulting details">
+            <div class="stat-flip-inner">
+              <div class="stat-card stat-flip-front card-pink">
+                <div class="stat-number" data-i18n="hero.stat2Number">Tier-1 bank</div>
+                <div class="stat-label" data-i18n="hero.stat2Label">Consulting &amp; Advanced Analytics</div>
+                <span class="stat-flip-hint" aria-hidden="true">↻</span>
+              </div>
+              <div class="stat-card stat-flip-back card-pink">
+                <p class="stat-back-text" data-i18n="hero.stat2Back">Strategic Data Analyst Intern at Management Solutions · AWS A/B test &amp; SME analytics · Conditional full-time offer.</p>
+              </div>
+            </div>
           </div>
-          <a href="#volunteering" class="stat-card card-green" aria-label="View volunteering initiatives">
-            <div class="stat-number" data-i18n="hero.stat3Number">Volunteer</div>
-            <div class="stat-label" data-i18n="hero.stat3Label">Since 2024</div>
-          </a>
+
+          <!-- Card 3: Volunteer -->
+          <div class="stat-flip-card card-green" tabindex="0" role="button" aria-pressed="false" aria-label="Volunteering details">
+            <div class="stat-flip-inner">
+              <div class="stat-card stat-flip-front card-green">
+                <div class="stat-number" data-i18n="hero.stat3Number">Volunteer</div>
+                <div class="stat-label" data-i18n="hero.stat3Label">Since 2024</div>
+                <span class="stat-flip-hint" aria-hidden="true">↻</span>
+              </div>
+              <div class="stat-card stat-flip-back card-green">
+                <p class="stat-back-text" data-i18n="hero.stat3Back">Led ESIC Learning &amp; Service project for Santa María de la Paz shelter &amp; DANA Valencia relief.</p>
+                <a href="#volunteering" class="stat-flip-link" data-i18n="hero.stat3Link">View volunteering →</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =======================================================================
-         2. ABOUT SECTION & "HOW I WORK"
+         2. ABOUT SECTION, "BUSINESS <-> DATA" SLIDER & "MY JOURNEY"
          ======================================================================= -->
     <section class="section about-section" id="about" aria-labelledby="aboutTitle">
       <div class="container">
         <div class="section-header fade-in-element">
-          <span class="section-tag pink" data-i18n="about.sectionTag">About</span>
           <h2 class="section-title" id="aboutTitle" data-i18n="about.sectionTitle">About Me</h2>
           <p class="section-subtitle" data-i18n="about.sectionSubtitle">Bridging quantitative rigor and business strategy</p>
         </div>
@@ -205,6 +307,241 @@
             </div>
           </div>
 
+          <!-- Interactive "Business <-> Data" Spectrum Slider -->
+          <div class="spectrum-box" id="spectrumSection">
+            <div class="spectrum-header">
+              <h3 class="how-i-work-title" data-i18n="about.spectrumTitle">Business ⟷ Data</h3>
+              <span class="spectrum-sweetspot-pill is-sweetspot" id="spectrumSweetBadge" data-i18n="about.spectrumSweetSpot">The sweet spot: where I work best</span>
+            </div>
+
+            <div class="spectrum-slider-row">
+              <button type="button" class="spectrum-pole-btn" id="spectrumLeftBtn" data-i18n="about.spectrumLeft">Business</button>
+              <input type="range" id="spectrumSlider" class="spectrum-range" min="0" max="100" value="50" aria-label="Business to Data balance slider" data-i18n-attr="aria-label:about.spectrumAria">
+              <button type="button" class="spectrum-pole-btn" id="spectrumRightBtn" data-i18n="about.spectrumRight">Data</button>
+            </div>
+
+            <div class="spectrum-cards-grid">
+              <div class="spectrum-col is-active" id="spectrumBusinessCol">
+                <div class="spectrum-col-title" data-i18n="about.spectrumBizTitle">Strategy, Finance &amp; Leadership</div>
+                <ul class="spectrum-list">
+                  <li data-i18n="about.spectrumBiz1">One More Step D2C business plan (9.7/10) &amp; 5-year Excel financial model</li>
+                  <li data-i18n="about.spectrumBiz2">Client digital sales &amp; final Risk reports at Management Solutions</li>
+                  <li data-i18n="about.spectrumBiz3">Mendrugo afterwork event (96.3% attendance, €1,350 revenue)</li>
+                  <li data-i18n="about.spectrumBiz4">Advanced Excel (Microsoft Office Expert), class delegate &amp; curriculum committee</li>
+                </ul>
+              </div>
+              <div class="spectrum-col is-active" id="spectrumDataCol">
+                <div class="spectrum-col-title" data-i18n="about.spectrumDataTitle">Analytics, ML &amp; Cloud</div>
+                <ul class="spectrum-list">
+                  <li data-i18n="about.spectrumData1">AWS (S3, Athena), SQL &amp; PySpark on millions of bank records (A/B test)</li>
+                  <li data-i18n="about.spectrumData2">Python &amp; scikit-learn: GPA regression (R² 0.88, FastAPI) &amp; Fraud detection (PR-AUC 0.85)</li>
+                  <li data-i18n="about.spectrumData3">Azure (AZ-900, AI-900), Power BI, Tableau &amp; Sankey flow visualisations</li>
+                  <li data-i18n="about.spectrumData4">AI workflows with Claude, Gemini, Google Antigravity &amp; RAG assistant</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         2B. INTERACTIVE "MY JOURNEY" SECTION (Carousel + SVG Europe Map + SVG Character)
+         ======================================================================= -->
+    <section class="section journey-section" id="my-journey" aria-labelledby="journeyTitle">
+      <div class="container">
+        <div class="section-header fade-in-element">
+          <h2 class="section-title" id="journeyTitle" data-i18n="journey.sectionTitle">Journey</h2>
+          <p class="section-subtitle" data-i18n="journey.sectionSubtitle">From Madrid to Krems and next stop 2027 — explore each stage</p>
+        </div>
+
+        <div class="journey-stage-shell fade-in-element" id="journeyShell" tabindex="0" aria-roledescription="carousel" aria-label="Journey stages">
+          <!-- Visual Stage: Map + Character -->
+          <div class="journey-visuals">
+            <!-- Recognizable Europe SVG Map (Spain / France / UK / Germany / Austria) -->
+            <div class="journey-map-panel">
+              <svg id="journeyMapSvg" class="journey-map-svg" viewBox="0 0 360 250" role="img" aria-label="Map of Europe showing Madrid in Spain, Krems in Austria, and London in the UK">
+                <!-- Ocean Background -->
+                <rect x="0" y="0" width="360" height="250" rx="14" class="map-bg"/>
+
+                <!-- Europe Background Landmasses (Nordics, East Europe, Italy) -->
+                <path class="map-land map-land-context" d="M 186 8 L 228 8 L 220 42 L 200 48 L 188 30 Z"/>
+                <path class="map-land map-land-context" d="M 244 74 L 348 64 L 354 128 L 290 132 L 278 118 L 246 116 L 246 92 Z"/>
+                <path class="map-land map-land-context" d="M 184 152 L 216 148 L 236 156 L 266 212 L 252 226 L 222 184 L 198 170 Z"/>
+                <path class="map-land map-land-context" d="M 278 124 L 346 130 L 348 184 L 278 168 L 274 150 L 286 136 Z"/>
+
+                <!-- Ireland & Great Britain -->
+                <path class="map-land" d="M 66 46 L 84 44 L 84 72 L 64 74 Z"/>
+                <path class="map-land" d="M 106 16 L 128 18 L 122 44 L 136 62 L 142 86 L 128 96 L 96 96 L 104 70 L 98 46 Z"/>
+
+                <!-- Iberian Peninsula (Portugal + Spain) -->
+                <path class="map-land" d="M 22 174 L 38 176 L 36 224 L 20 222 Z"/>
+                <path class="map-land map-country-spain" d="M 38 174 L 62 168 L 108 174 L 126 186 L 108 214 L 88 234 L 46 238 L 36 224 Z"/>
+
+                <!-- France, Benelux, Switzerland, Germany -->
+                <path class="map-land" d="M 100 104 L 138 98 L 166 110 L 178 132 L 176 164 L 136 176 L 104 174 L 108 140 L 90 122 Z"/>
+                <path class="map-land" d="M 150 82 L 176 84 L 174 110 L 150 102 Z"/>
+                <path class="map-land" d="M 176 64 L 224 62 L 246 76 L 244 118 L 226 134 L 182 134 L 174 108 Z"/>
+                <path class="map-land" d="M 176 134 L 214 134 L 214 150 L 178 152 Z"/>
+
+                <!-- Austria (distinct Central European shape highlighting Krems inside Austria) -->
+                <path class="map-land map-country-austria" d="M 214 136 L 236 136 L 248 118 L 280 118 L 288 136 L 274 152 L 240 148 L 214 144 Z"/>
+
+                <!-- Subtle Country Names -->
+                <text class="map-country-label" x="118" y="60" text-anchor="middle" data-i18n="journey.mapUk">UK</text>
+                <text class="map-country-label" x="72" y="224" text-anchor="middle" data-i18n="journey.mapSpain">SPAIN</text>
+                <text class="map-country-label" x="138" y="142" text-anchor="middle" data-i18n="journey.mapFrance">FRANCE</text>
+                <text class="map-country-label" x="210" y="100" text-anchor="middle" data-i18n="journey.mapGermany">GERMANY</text>
+                <text class="map-country-label map-country-label-austria" x="248" y="145" text-anchor="middle" data-i18n="journey.mapAustria">AUSTRIA</text>
+
+                <!-- Route Paths (Madrid <-> Krems, Madrid -> London) -->
+                <path id="routeMadridKrems" class="map-route" d="M 72 198 Q 168 122 266 128" fill="none"/>
+                <path id="routeKremsMadrid" class="map-route" d="M 266 128 Q 178 176 72 198" fill="none"/>
+                <path id="routeMadridLondon" class="map-route map-route-future" d="M 72 198 Q 78 126 126 86" fill="none"/>
+
+                <!-- City Node: Madrid (Spain) -->
+                <g class="map-city is-active" id="mapCityMadrid" transform="translate(72, 198)">
+                  <circle class="map-pulse" r="14"/>
+                  <circle class="map-dot" r="5"/>
+                  <circle class="map-dot-next map-qmark-bg-madrid" r="7"/>
+                  <text class="map-qmark map-qmark-madrid" x="0" y="3.5" text-anchor="middle">?</text>
+                  <text class="map-label" x="0" y="-12" text-anchor="middle" data-i18n="journey.mapMadrid">Madrid</text>
+                </g>
+
+                <!-- City Node: Krems (Austria) -->
+                <g class="map-city" id="mapCityKrems" transform="translate(266, 128)">
+                  <circle class="map-pulse" r="14"/>
+                  <circle class="map-dot" r="5"/>
+                  <text class="map-label" x="0" y="-10" text-anchor="middle" data-i18n="journey.mapKrems">Krems</text>
+                </g>
+
+                <!-- City Node: London (UK) -->
+                <g class="map-city map-city-next" id="mapCityLondon" transform="translate(126, 86)">
+                  <circle class="map-pulse" r="14"/>
+                  <circle class="map-dot-next" r="7"/>
+                  <text class="map-qmark" x="0" y="3.5" text-anchor="middle">?</text>
+                  <text class="map-label" x="12" y="4" data-i18n="journey.mapLondon">London</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Minimalist Flat Editorial Character SVG -->
+            <div class="journey-character-panel">
+              <div class="journey-character-stage" id="journeyCharStage" data-stage="0">
+                <svg id="journeyCharacterSvg" class="journey-char-svg" viewBox="0 0 140 180" role="img" aria-label="Minimalist editorial character illustration">
+                  <ellipse cx="70" cy="164" rx="32" ry="5" class="char-shadow"/>
+                  <g class="char-body-group" id="charBodyGroup">
+                    <!-- Hair back mass (shoulder-length natural silhouette) -->
+                    <path d="M 52 44 C 52 24, 88 24, 88 44 L 91 74 C 91 79, 85 81, 82 76 L 58 76 C 55 81, 49 79, 49 74 Z" class="char-hair"/>
+
+                    <!-- Accessory Behind: Backpack (Stage 0: Loreto) -->
+                    <g class="char-acc acc-backpack is-visible" id="accBackpack">
+                      <rect x="43" y="83" width="18" height="29" rx="7" class="acc-fill-pink"/>
+                      <path d="M 47 92 H 57" class="acc-stroke"/>
+                    </g>
+
+                    <!-- Legs & Minimal Shoes -->
+                    <rect x="57" y="121" width="9" height="36" rx="4.5" class="char-legs"/>
+                    <rect x="74" y="121" width="9" height="36" rx="4.5" class="char-legs"/>
+                    <ellipse cx="60.5" cy="159" rx="6.5" ry="3" class="char-shoes"/>
+                    <ellipse cx="79.5" cy="159" rx="6.5" ry="3" class="char-shoes"/>
+
+                    <!-- Tailored Smart Blazer / Sweater Torso & Collar -->
+                    <path d="M 49 82 C 49 74, 91 74, 91 82 L 94 121 C 94 124, 90 125, 86 125 L 54 125 C 50 125, 46 124, 46 121 Z" class="char-torso"/>
+                    <polygon points="64,76 76,76 70,92" class="char-shirt"/>
+                    <path d="M 64 76 L 70 92 L 76 76" fill="none" class="char-lapel"/>
+
+                    <!-- Arms -->
+                    <path d="M 51 82 L 45 112" class="char-arm"/>
+                    <path d="M 89 82 L 96 108" class="char-arm"/>
+
+                    <!-- Neck & Minimal Geometric Face -->
+                    <rect x="66" y="61" width="8" height="14" rx="4" class="char-skin"/>
+                    <ellipse cx="70" cy="47" rx="13.5" ry="15" class="char-skin"/>
+
+                    <!-- Full Natural Top Hair & Soft Parted Bangs -->
+                    <path d="M 55 45 C 55 29, 85 29, 85 45 C 82 37, 74 36, 70 41 C 66 36, 58 37, 55 45 Z" class="char-hair"/>
+
+                    <!-- Accessory: Academic Portfolio Folder (Stage 1: ESIC ADE) -->
+                    <g class="char-acc acc-folder" id="accFolder">
+                      <rect x="86" y="92" width="22" height="28" rx="3.5" class="acc-fill-blue"/>
+                      <path d="M 90 100 H 104 M 90 107 H 100" class="acc-stroke-dark"/>
+                    </g>
+
+                    <!-- Accessory: Cabin Suitcase (Stage 2: Krems Exchange) -->
+                    <g class="char-acc acc-suitcase" id="accSuitcase">
+                      <path d="M 101 99 V 117 M 109 99 V 117 M 99 99 H 111" fill="none" class="acc-stroke-dark"/>
+                      <rect x="94" y="117" width="22" height="36" rx="4" class="acc-fill-lilac"/>
+                      <line x1="94" y1="127" x2="116" y2="127" class="acc-stroke-dark"/>
+                      <circle cx="99" cy="156" r="2.8" class="char-legs"/>
+                      <circle cx="111" cy="156" r="2.8" class="char-legs"/>
+                    </g>
+
+                    <!-- Accessory: Laptop (Stage 3: Management Solutions) -->
+                    <g class="char-acc acc-laptop" id="accLaptop">
+                      <polygon points="84,104 114,98 110,117 80,122" class="acc-fill-blue"/>
+                      <rect x="80" y="120" width="32" height="4" rx="2" class="char-legs"/>
+                    </g>
+
+                    <!-- Accessory: Event Clipboard + Mic (Stage 4: Mendrugo) -->
+                    <g class="char-acc acc-mic" id="accMic">
+                      <rect x="88" y="95" width="20" height="26" rx="3.5" class="acc-fill-green"/>
+                      <rect x="94" y="92" width="8" height="5" rx="2" class="char-legs"/>
+                      <circle cx="107" cy="86" r="4.8" class="acc-fill-pink"/>
+                      <line x1="107" y1="91" x2="107" y2="106" class="acc-stroke-dark"/>
+                    </g>
+
+                    <!-- Accessory: Analytics Chart Tablet (Stage 5: Minor Data Science) -->
+                    <g class="char-acc acc-chart" id="accChart">
+                      <rect x="85" y="88" width="31" height="24" rx="4" class="acc-fill-card"/>
+                      <rect x="90" y="102" width="4" height="7" rx="1" class="acc-fill-blue"/>
+                      <rect x="97" y="97" width="4" height="12" rx="1" class="acc-fill-pink"/>
+                      <rect x="104" y="92" width="4" height="17" rx="1" class="acc-fill-green"/>
+                      <polyline points="90,99 99,94 109,90" fill="none" class="acc-stroke-blue"/>
+                    </g>
+
+                    <!-- Accessory: Consulting Briefcase (Stage 6: Next Stop) -->
+                    <g class="char-acc acc-briefcase" id="accBriefcase">
+                      <path d="M 97 117 V 113 H 109 V 117" fill="none" class="acc-stroke-dark"/>
+                      <rect x="89" y="117" width="28" height="21" rx="4" class="acc-fill-navy"/>
+                      <line x1="89" y1="125" x2="117" y2="125" class="acc-stroke"/>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+              <div class="journey-char-caption" id="journeyCharCaption"></div>
+            </div>
+          </div>
+
+          <!-- Content Carousel -->
+          <div class="journey-carousel" id="journeyCarousel">
+            <div class="journey-meta-row">
+              <span class="journey-period-pill" id="journeyPeriod">2020 – 2022</span>
+              <span class="journey-counter" id="journeyCounter" aria-live="polite">1 / 7</span>
+            </div>
+
+            <div class="journey-slide-body" id="journeySlideBody">
+              <h3 class="journey-stage-title" id="journeyStageTitle">Colegio Nuestra Señora de Loreto</h3>
+              <p class="journey-stage-place" id="journeyStagePlace">Madrid · Bachillerato (Sciences)</p>
+              <p class="journey-stage-desc" id="journeyStageDesc">9.76/10 average and 12.63/14 in the university entrance exam (EvAU).</p>
+              <a href="#education" class="journey-more-link" id="journeySeeMore" data-i18n="journey.seeMore">See more →</a>
+            </div>
+
+            <div class="journey-controls">
+              <button type="button" class="journey-arrow-btn" id="journeyPrevBtn" aria-label="Previous stage" data-i18n-attr="aria-label:journey.prevAria">←</button>
+              <div class="journey-dots" id="journeyDots" role="tablist" aria-label="Journey stages">
+                <button type="button" class="journey-dot is-active" data-step="0" aria-label="Stage 1"></button>
+                <button type="button" class="journey-dot" data-step="1" aria-label="Stage 2"></button>
+                <button type="button" class="journey-dot" data-step="2" aria-label="Stage 3"></button>
+                <button type="button" class="journey-dot" data-step="3" aria-label="Stage 4"></button>
+                <button type="button" class="journey-dot" data-step="4" aria-label="Stage 5"></button>
+                <button type="button" class="journey-dot" data-step="5" aria-label="Stage 6"></button>
+                <button type="button" class="journey-dot" data-step="6" aria-label="Stage 7"></button>
+              </div>
+              <button type="button" class="journey-arrow-btn" id="journeyNextBtn" aria-label="Next stage" data-i18n-attr="aria-label:journey.nextAria">→</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -215,7 +552,6 @@
     <section class="section values-section" id="values" aria-labelledby="valuesTitle">
       <div class="container">
         <div class="section-header fade-in-element">
-          <span class="section-tag lilac" data-i18n="values.sectionTag">Core Principles</span>
           <h2 class="section-title" id="valuesTitle" data-i18n="values.sectionTitle">How I Live These Values</h2>
           <p class="section-subtitle" data-i18n="values.sectionSubtitle">Three principles that guide how I work, learn and collaborate</p>
         </div>
@@ -273,7 +609,6 @@
       <div class="container">
         <div class="tab-intro-row fade-in-element">
           <div class="tab-intro-header">
-            <span class="section-tag blue" data-i18n="nav.experience">Experience</span>
             <h2 class="section-title" id="experienceTitle" data-i18n="experience.sectionTitle">Professional Experience</h2>
             <p class="section-subtitle" data-i18n="experience.sectionSubtitle">Impact in analytics, client work and leadership</p>
           </div>
@@ -281,7 +616,7 @@
             <div class="video-container">
               <div class="video-header-badge">
                 <span class="video-pulse-dot" aria-hidden="true"></span>
-                <span data-i18n="hero.videoCaption">AI avatar</span>
+                <span data-i18n="experience.videoBadge">Intro · ~30s</span>
               </div>
               <video 
                 id="video-experience" 
@@ -296,7 +631,7 @@
                 Your browser does not support HTML5 video.
               </video>
             </div>
-            <div class="video-caption" data-i18n="hero.videoCaption">AI avatar</div>
+            <div class="video-caption" data-i18n="experience.videoCaption">Watch: my experience in 30s</div>
           </div>
         </div>
 
@@ -304,15 +639,18 @@
           <!-- 1. Management Solutions (Featured) -->
           <div class="timeline-item fade-in-element">
             <div class="timeline-node" aria-hidden="true"></div>
-            <div class="timeline-card featured">
+            <div class="timeline-card featured spotlight-card">
               <div class="timeline-header">
                 <div>
                   <span class="section-tag lilac" data-i18n="experience.featuredBadge">Featured Role</span>
                   <h3 class="role-title" data-i18n="experience.ms.role">Strategic Data Analyst Intern</h3>
                   <div class="company-name" data-i18n="experience.ms.company">Management Solutions (Consulting · Client: Tier-1 Spanish Bank)</div>
                 </div>
-                <div class="role-meta">
-                  <span data-i18n="experience.ms.location">Madrid</span> · <span data-i18n="experience.ms.period">Jul 2025 – Mar 2026</span>
+                <div class="timeline-aside">
+                  <div class="role-meta">
+                    <span data-i18n="experience.ms.location">Madrid</span> · <span data-i18n="experience.ms.period">Jul 2025 – Mar 2026</span>
+                  </div>
+                  <img src="assets/ms-logo.png" alt="Management Solutions logo" class="ms-experience-logo" loading="lazy">
                 </div>
               </div>
 
@@ -343,7 +681,7 @@
           <!-- 2. Mendrugo -->
           <div class="timeline-item fade-in-element">
             <div class="timeline-node" aria-hidden="true"></div>
-            <div class="timeline-card compact">
+            <div class="timeline-card compact spotlight-card">
               <div class="timeline-header">
                 <div>
                   <h3 class="role-title" data-i18n="experience.mendrugo.role">Event Organiser</h3>
@@ -356,6 +694,35 @@
               <p data-i18n="experience.mendrugo.desc">
                 Co-organised an afterwork event at Mendrugo for the Entrepreneurship course, reaching a <strong>96.3% attendance rate, a 21.6% conversion rate and €1,350 in revenue</strong>.
               </p>
+              <div class="mendrugo-metrics-bars">
+                <div class="metric-bar-item">
+                  <div class="metric-bar-head">
+                    <span class="metric-bar-label" data-i18n="beyond.statRev">revenue</span>
+                    <span class="metric-bar-value counter-value" data-counter-target="1350" data-counter-decimals="0" data-counter-currency="eur">€1,350</span>
+                  </div>
+                  <div class="metric-progress-track" aria-hidden="true">
+                    <div class="metric-progress-fill fill-blue" data-progress="100"></div>
+                  </div>
+                </div>
+                <div class="metric-bar-item">
+                  <div class="metric-bar-head">
+                    <span class="metric-bar-label" data-i18n="beyond.statAtt">attendance</span>
+                    <span class="metric-bar-value counter-value" data-counter-target="96.3" data-counter-decimals="1" data-counter-percent="true">96.3%</span>
+                  </div>
+                  <div class="metric-progress-track" aria-hidden="true">
+                    <div class="metric-progress-fill fill-green" data-progress="96.3"></div>
+                  </div>
+                </div>
+                <div class="metric-bar-item">
+                  <div class="metric-bar-head">
+                    <span class="metric-bar-label" data-i18n="beyond.statConv">conversion</span>
+                    <span class="metric-bar-value counter-value" data-counter-target="21.6" data-counter-decimals="1" data-counter-percent="true">21.6%</span>
+                  </div>
+                  <div class="metric-progress-track" aria-hidden="true">
+                    <div class="metric-progress-fill fill-pink" data-progress="21.6"></div>
+                  </div>
+                </div>
+              </div>
               <div class="timeline-photo-wrapper photo-clickable" tabindex="0" role="button" aria-label="View full Mendrugo event photo" data-full-src="assets/mendrugo-event.jpg">
                 <span class="photo-zoom-badge">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
@@ -373,7 +740,7 @@
           <!-- 3. Private Tutoring -->
           <div class="timeline-item fade-in-element">
             <div class="timeline-node" aria-hidden="true"></div>
-            <div class="timeline-card compact">
+            <div class="timeline-card compact spotlight-card">
               <div class="timeline-header">
                 <div>
                   <h3 class="role-title" data-i18n="experience.tutoring.role">Tutor</h3>
@@ -392,7 +759,7 @@
           <!-- 4. Sales Assistant: October S.L. at El Corte Inglés -->
           <div class="timeline-item fade-in-element">
             <div class="timeline-node" aria-hidden="true"></div>
-            <div class="timeline-card compact">
+            <div class="timeline-card compact spotlight-card">
               <div class="timeline-header">
                 <div>
                   <h3 class="role-title" data-i18n="experience.october.role">Sales Assistant</h3>
@@ -418,16 +785,16 @@
     <section class="section section-recommendation" id="recommendation" aria-labelledby="recommendationTitle">
       <div class="container">
         <div class="section-header text-center fade-in-element">
-          <span class="section-tag lilac" data-i18n="recommendation.sectionTag">Recommendation</span>
           <h2 class="section-title" id="recommendationTitle" data-i18n="recommendation.sectionTitle">Recommendation Letter</h2>
           <p class="section-subtitle" data-i18n="recommendation.sectionSubtitle">Assessment from my internship supervisor at Management Solutions</p>
         </div>
 
-        <div class="recommendation-card fade-in-element">
-          <div class="quote-icon" aria-hidden="true">“</div>
+        <div class="recommendation-card fade-in-element" id="recommendationCard">
+          <div class="quote-icon quote-mark-open" aria-hidden="true">“</div>
+          <div class="quote-icon-close quote-mark-close" aria-hidden="true">”</div>
           
           <blockquote class="main-quote-box">
-            <p class="main-quote-text" data-i18n="recommendation.mainQuote">These qualities go well beyond technical data work, and I would describe them as consulting qualities in the fullest sense: reliability under real client pressure, sound judgement about when to take initiative and when to ask, and a level of ownership that made her someone I trusted with tasks of real consequence to the project.</p>
+            <p class="main-quote-text" data-i18n="recommendation.mainQuote">These qualities go well beyond technical data work, and I would describe them as consulting qualities in the fullest sense: <mark class="quote-highlight">reliability under real client pressure</mark>, <mark class="quote-highlight">sound judgement</mark> about when to take initiative and when to ask, and <mark class="quote-highlight">a level of ownership</mark> that made her someone I trusted with tasks of real consequence to the project.</p>
             <p class="quote-translation" data-i18n="recommendation.quoteTranslation"></p>
           </blockquote>
 
@@ -459,9 +826,9 @@
           </div>
 
           <div class="recommendation-actions">
-            <a href="assets/recommendation-letter.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="recommendation.btnPdf">
+            <a href="assets/recommendation-letter.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-              <span>Read the full letter (PDF)</span>
+              <span data-i18n="recommendation.btnPdf">Read the full letter (PDF)</span>
             </a>
           </div>
         </div>
@@ -482,7 +849,6 @@
       <div class="container">
         <div class="tab-intro-row fade-in-element">
           <div class="tab-intro-header">
-            <span class="section-tag green" data-i18n="nav.education">Education</span>
             <h2 class="section-title" id="educationTitle" data-i18n="education.sectionTitle">Education &amp; Academic Track</h2>
             <p class="section-subtitle" data-i18n="education.sectionSubtitle">Excellence in business management, quantitative methods and analytical foundations</p>
           </div>
@@ -490,7 +856,7 @@
             <div class="video-container">
               <div class="video-header-badge">
                 <span class="video-pulse-dot" aria-hidden="true"></span>
-                <span data-i18n="hero.videoCaption">AI avatar</span>
+                <span data-i18n="education.videoBadge">Intro · 24s</span>
               </div>
               <video 
                 id="video-education" 
@@ -505,7 +871,7 @@
                 Your browser does not support HTML5 video.
               </video>
             </div>
-            <div class="video-caption" data-i18n="hero.videoCaption">AI avatar</div>
+            <div class="video-caption" data-i18n="education.videoCaption">Watch: my academic track (~24s)</div>
           </div>
         </div>
 
@@ -584,7 +950,6 @@
       <div class="container">
         <div class="tab-intro-row fade-in-element">
           <div class="tab-intro-header">
-            <span class="section-tag lilac" data-i18n="nav.projectsSkills">Projects &amp; Skills</span>
             <h2 class="section-title" id="projectsTitle" data-i18n="projects.sectionTitle">Key Projects</h2>
             <p class="section-subtitle" data-i18n="projects.sectionSubtitle">Applied analytics, financial modelling and automation</p>
           </div>
@@ -592,7 +957,7 @@
             <div class="video-container">
               <div class="video-header-badge">
                 <span class="video-pulse-dot" aria-hidden="true"></span>
-                <span data-i18n="hero.videoCaption">AI avatar</span>
+                <span data-i18n="projects.videoBadge">Intro · 27s</span>
               </div>
               <video 
                 id="video-projects" 
@@ -607,14 +972,19 @@
                 Your browser does not support HTML5 video.
               </video>
             </div>
-            <div class="video-caption" data-i18n="hero.videoCaption">AI avatar</div>
+            <div class="video-caption" data-i18n="projects.videoCaption">Watch: projects &amp; applied AI (~27s)</div>
           </div>
+        </div>
+
+        <div class="projects-filter-bar" id="projectsFilterBar" hidden aria-live="polite">
+          <span class="projects-filter-status" id="projectsFilterStatus"></span>
+          <button type="button" class="projects-filter-clear" id="projectsFilterClearBtn" data-i18n="skills.clearFilter">Clear filter</button>
         </div>
 
         <div class="projects-grid">
           
           <!-- Project 1: One More Step -->
-          <div class="project-card fade-in-element">
+          <div class="project-card spotlight-card fade-in-element" data-project-id="one-more-step" data-skills="financial-modelling,business-planning,excel">
             <div class="project-top">
               <div class="project-header-row">
                 <h3 class="project-title" data-i18n="projects.p1.title">One More Step — Final Degree Project (Business Plan)</h3>
@@ -631,7 +1001,7 @@
           </div>
 
           <!-- Project 2: Predicting Student GPA with Machine Learning -->
-          <div class="project-card fade-in-element">
+          <div class="project-card spotlight-card fade-in-element" data-project-id="student-gpa" data-skills="python,scikit-learn,regression-classification,multicollinearity,fastapi">
             <div class="project-top">
               <div class="project-header-row">
                 <h3 class="project-title" data-i18n="projects.p2.title">Predicting Student GPA with Machine Learning</h3>
@@ -640,6 +1010,17 @@
               <p class="project-desc" data-i18n="projects.p2.desc">
                 Built a Python pipeline on a 1M-row, 42-variable dataset, covering exploratory analysis, cleaning and outlier treatment. Ran multicollinearity analysis and feature selection, trained a linear regression model (<strong>test R² of 0.88</strong>) and exposed it as a REST API using FastAPI.
               </p>
+              <!-- Mini Dark Terminal Output Block -->
+              <div class="ml-terminal" id="mlTerminal" aria-label="Model output snippet">
+                <div class="ml-terminal-bar" aria-hidden="true">
+                  <span class="term-dot term-red"></span>
+                  <span class="term-dot term-yellow"></span>
+                  <span class="term-dot term-green"></span>
+                  <span class="term-title">model_eval.py</span>
+                </div>
+                <pre class="ml-terminal-body"><code><span class="term-line" id="termLine1" data-i18n="projects.p2.termLine1">&gt; test R² = 0.88 ✓</span>
+<span class="term-line term-line-dim" id="termLine2" data-i18n="projects.p2.termLine2">&gt; deployed with FastAPI</span></code></pre>
+              </div>
               <div class="project-tags">
                 <span class="tag-pill accent-blue">Python</span>
                 <span class="tag-pill accent-green">scikit-learn</span>
@@ -650,7 +1031,7 @@
           </div>
 
           <!-- Project 3: AI literacy, used responsibly -->
-          <div class="project-card fade-in-element">
+          <div class="project-card spotlight-card fade-in-element" data-project-id="ai-literacy" data-skills="claude,gemini,antigravity">
             <div class="project-top">
               <div class="project-header-row">
                 <h3 class="project-title" data-i18n="projects.p3.title">AI literacy, used responsibly</h3>
@@ -667,20 +1048,22 @@
             </div>
           </div>
 
-          <!-- Project 4: Credit card fraud detection model (In progress) -->
-          <div class="project-card fade-in-element">
+          <!-- Project 4: Credit card fraud detection model -->
+          <div class="project-card spotlight-card fade-in-element" data-project-id="fraud-detection" data-skills="python,scikit-learn,regression-classification">
             <div class="project-top">
               <div class="project-header-row">
                 <h3 class="project-title" data-i18n="projects.fraud.title">Credit card fraud detection model</h3>
                 <span class="project-badge in-progress" data-i18n="projects.fraud.badge">In progress</span>
               </div>
+              <div class="project-subtitle" data-i18n="projects.fraud.subtitle">Machine Learning · ESIC, 2026</div>
               <p class="project-desc" data-i18n="projects.fraud.desc">
-                Currently building a machine learning model to detect credit card fraud.
+                Classification model on 284,807 transactions (0.17% fraud). Random Forest with <strong>0.85 PR-AUC</strong>: detects 8 out of 10 frauds with <strong>90% precision</strong> using Python, scikit-learn, cross-validation, SMOTE and hyperparameter tuning.
               </p>
               <div class="project-tags">
                 <span class="tag-pill accent-blue">Python</span>
-                <span class="tag-pill accent-green">Machine Learning</span>
+                <span class="tag-pill accent-green">scikit-learn</span>
                 <span class="tag-pill accent-lilac">Classification</span>
+                <span class="tag-pill accent-pink">SMOTE</span>
               </div>
             </div>
           </div>
@@ -695,16 +1078,19 @@
     <section class="section skills-section" id="skills" aria-labelledby="skillsTitle">
       <div class="container">
         <div class="section-header fade-in-element">
-          <span class="section-tag blue" data-i18n="nav.skills">Skills</span>
           <h2 class="section-title" id="skillsTitle" data-i18n="skills.sectionTitle">Skills &amp; Capabilities</h2>
           <p class="section-subtitle" data-i18n="skills.sectionSubtitle">Technical toolset, quantitative methodologies and domain expertise</p>
+          <p class="skills-filter-hint" data-i18n="skills.filterHint">Tip: click a highlighted skill chip to filter matching projects above.</p>
         </div>
 
         <div class="skills-container">
           
-          <!-- Group 1: Finance & Strategy (NEW FIRST GROUP) -->
+          <!-- Group 1: Finance & Strategy -->
           <div class="skill-group-card featured-skills fade-in-element">
-            <div class="skill-group-title" data-i18n="skills.groupFinanceTitle">Finance &amp; Strategy</div>
+            <div class="skill-group-title">
+              <span class="skill-cat-icon icon-blue" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+              <span data-i18n="skills.groupFinanceTitle">Finance &amp; Strategy</span>
+            </div>
             <div class="chips-wrapper" id="skillsGroupFinance">
               <span class="skill-chip">Financial modelling (5-year business plan model)</span>
               <span class="skill-chip">Business planning</span>
@@ -714,7 +1100,10 @@
 
           <!-- Group 2: Programming & Data -->
           <div class="skill-group-card fade-in-element">
-            <div class="skill-group-title" data-i18n="skills.group1Title">Programming &amp; Data</div>
+            <div class="skill-group-title">
+              <span class="skill-cat-icon icon-lilac" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+              <span data-i18n="skills.group1Title">Programming &amp; Data</span>
+            </div>
             <div class="chips-wrapper" id="skillsGroup1">
               <span class="skill-chip">Python</span>
               <span class="skill-chip">SQL</span>
@@ -725,7 +1114,10 @@
 
           <!-- Group 3: Machine Learning & Statistics -->
           <div class="skill-group-card fade-in-element">
-            <div class="skill-group-title" data-i18n="skills.group2Title">Machine Learning &amp; Statistics</div>
+            <div class="skill-group-title">
+              <span class="skill-cat-icon icon-pink" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg></span>
+              <span data-i18n="skills.group2Title">Machine Learning &amp; Statistics</span>
+            </div>
             <div class="chips-wrapper" id="skillsGroup2">
               <span class="skill-chip">model training and evaluation (scikit-learn)</span>
               <span class="skill-chip">regression and classification</span>
@@ -737,7 +1129,10 @@
 
           <!-- Group 4: Cloud & Deployment -->
           <div class="skill-group-card fade-in-element">
-            <div class="skill-group-title" data-i18n="skills.group3Title">Cloud &amp; Deployment</div>
+            <div class="skill-group-title">
+              <span class="skill-cat-icon icon-blue" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
+              <span data-i18n="skills.group3Title">Cloud &amp; Deployment</span>
+            </div>
             <div class="chips-wrapper" id="skillsGroup3">
               <span class="skill-chip">AWS (S3, Athena)</span>
               <span class="skill-chip">Azure (AZ-900 and AI-900 certifications)</span>
@@ -746,9 +1141,12 @@
             </div>
           </div>
 
-          <!-- Group 5: Visualisation (Renamed from Tools, without Excel) -->
+          <!-- Group 5: Visualisation -->
           <div class="skill-group-card fade-in-element">
-            <div class="skill-group-title" data-i18n="skills.groupToolsTitle">Visualisation</div>
+            <div class="skill-group-title">
+              <span class="skill-cat-icon icon-green" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg></span>
+              <span data-i18n="skills.groupToolsTitle">Visualisation</span>
+            </div>
             <div class="chips-wrapper" id="skillsGroupTools">
               <span class="skill-chip">Power BI</span>
               <span class="skill-chip">Tableau</span>
@@ -757,7 +1155,10 @@
 
           <!-- Group 6: AI Tools -->
           <div class="skill-group-card fade-in-element">
-            <div class="skill-group-title" data-i18n="skills.group5Title">AI Tools</div>
+            <div class="skill-group-title">
+              <span class="skill-cat-icon icon-lilac" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg></span>
+              <span data-i18n="skills.group5Title">AI Tools</span>
+            </div>
             <div class="chips-wrapper" id="skillsGroup5">
               <span class="skill-chip">Claude (workflow automation)</span>
               <span class="skill-chip">Gemini</span>
@@ -767,7 +1168,10 @@
 
           <!-- Group 7: Languages -->
           <div class="skill-group-card fade-in-element">
-            <div class="skill-group-title" data-i18n="skills.group6Title">Languages / Idiomas</div>
+            <div class="skill-group-title">
+              <span class="skill-cat-icon icon-green" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+              <span data-i18n="skills.group6Title">Languages / Idiomas</span>
+            </div>
             <div class="chips-wrapper" id="skillsGroup6">
               <span class="skill-chip">Spanish (native)</span>
               <span class="skill-chip">English (C2)</span>
@@ -775,6 +1179,46 @@
             </div>
           </div>
 
+        </div>
+
+        <!-- Looping Tools Marquee Strip (only tools already on the site) -->
+        <div class="tools-marquee-wrapper fade-in-element" aria-label="Toolkit overview">
+          <div class="tools-marquee-track">
+            <div class="tools-marquee-group">
+              <span class="marquee-pill">Excel</span>
+              <span class="marquee-pill">Python</span>
+              <span class="marquee-pill">SQL (Athena)</span>
+              <span class="marquee-pill">PySpark</span>
+              <span class="marquee-pill">R</span>
+              <span class="marquee-pill">scikit-learn</span>
+              <span class="marquee-pill">FastAPI</span>
+              <span class="marquee-pill">AWS (S3, Athena)</span>
+              <span class="marquee-pill">Azure (AZ-900, AI-900)</span>
+              <span class="marquee-pill">Power BI</span>
+              <span class="marquee-pill">Tableau</span>
+              <span class="marquee-pill">Git</span>
+              <span class="marquee-pill">Claude</span>
+              <span class="marquee-pill">Gemini</span>
+              <span class="marquee-pill">Google Antigravity</span>
+            </div>
+            <div class="tools-marquee-group" aria-hidden="true">
+              <span class="marquee-pill">Excel</span>
+              <span class="marquee-pill">Python</span>
+              <span class="marquee-pill">SQL (Athena)</span>
+              <span class="marquee-pill">PySpark</span>
+              <span class="marquee-pill">R</span>
+              <span class="marquee-pill">scikit-learn</span>
+              <span class="marquee-pill">FastAPI</span>
+              <span class="marquee-pill">AWS (S3, Athena)</span>
+              <span class="marquee-pill">Azure (AZ-900, AI-900)</span>
+              <span class="marquee-pill">Power BI</span>
+              <span class="marquee-pill">Tableau</span>
+              <span class="marquee-pill">Git</span>
+              <span class="marquee-pill">Claude</span>
+              <span class="marquee-pill">Gemini</span>
+              <span class="marquee-pill">Google Antigravity</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -792,7 +1236,6 @@
         <!-- Tab Intro Row: Header + Video Player -->
         <div class="tab-intro-row fade-in-element">
           <div class="tab-intro-header">
-            <span class="section-tag pink" data-i18n="nav.beyond">Beyond</span>
             <h2 class="section-title" id="beyondTitle" data-i18n="beyond.sectionTitle">Beyond the Classroom</h2>
             <p class="section-subtitle" data-i18n="beyond.sectionSubtitle">Initiatives, leadership and continuous curiosity outside academic coursework</p>
           </div>
@@ -800,7 +1243,7 @@
             <div class="video-container">
               <div class="video-header-badge">
                 <span class="video-pulse-dot" aria-hidden="true"></span>
-                <span data-i18n="hero.videoCaption">AI avatar</span>
+                <span data-i18n="beyond.videoBadge">Intro · 28s</span>
               </div>
               <video 
                 id="video-beyond" 
@@ -815,7 +1258,7 @@
                 Your browser does not support HTML5 video.
               </video>
             </div>
-            <div class="video-caption" data-i18n="hero.videoCaption">AI avatar</div>
+            <div class="video-caption" data-i18n="beyond.videoCaption">Watch: beyond the classroom (~28s)</div>
           </div>
         </div>
 
@@ -828,7 +1271,7 @@
 
           <div class="beyond-cards-grid">
             <!-- 1. Class Delegate -->
-            <div class="beyond-compact-card accent-blue fade-in-element">
+            <div class="beyond-compact-card spotlight-card accent-blue fade-in-element">
               <div class="beyond-card-header">
                 <div class="beyond-card-icon" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -839,7 +1282,7 @@
             </div>
 
             <!-- 2. Curriculum Committee (with ESIC logo) -->
-            <div class="beyond-compact-card accent-lilac fade-in-element">
+            <div class="beyond-compact-card spotlight-card accent-lilac fade-in-element">
               <div class="beyond-card-header">
                 <div class="beyond-card-icon" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
@@ -851,7 +1294,7 @@
             </div>
 
             <!-- 3. Mendrugo event (photo & 3 stats) -->
-            <div class="beyond-card photo-card accent-blue fade-in-element">
+            <div class="beyond-card photo-card spotlight-card accent-blue fade-in-element">
               <div class="featured-photo-wrapper photo-clickable" tabindex="0" role="button" aria-label="View full Mendrugo event photo" data-full-src="assets/mendrugo-event.jpg">
                 <span class="photo-zoom-badge">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
@@ -871,16 +1314,40 @@
                   <h4 class="beyond-card-title" data-i18n="beyond.card5Title">Mendrugo event</h4>
                 </div>
                 <p class="beyond-card-desc" data-i18n="beyond.card5Desc">Co-organised from planning to execution (€1,350 revenue).</p>
-                <div class="featured-stat-chips">
-                  <span class="stat-pill">💶 <strong>€1,350</strong> <span data-i18n="beyond.statRev">revenue</span></span>
-                  <span class="stat-pill">👥 <strong>96.3%</strong> <span data-i18n="beyond.statAtt">attendance</span></span>
-                  <span class="stat-pill">📈 <strong>21.6%</strong> <span data-i18n="beyond.statConv">conversion</span></span>
+                <div class="mendrugo-metrics-bars">
+                  <div class="metric-bar-item">
+                    <div class="metric-bar-head">
+                      <span class="metric-bar-label">💶 <span data-i18n="beyond.statRev">revenue</span></span>
+                      <span class="metric-bar-value counter-value" data-counter-target="1350" data-counter-decimals="0" data-counter-currency="eur">€1,350</span>
+                    </div>
+                    <div class="metric-progress-track" aria-hidden="true">
+                      <div class="metric-progress-fill fill-blue" data-progress="100"></div>
+                    </div>
+                  </div>
+                  <div class="metric-bar-item">
+                    <div class="metric-bar-head">
+                      <span class="metric-bar-label">👥 <span data-i18n="beyond.statAtt">attendance</span></span>
+                      <span class="metric-bar-value counter-value" data-counter-target="96.3" data-counter-decimals="1" data-counter-percent="true">96.3%</span>
+                    </div>
+                    <div class="metric-progress-track" aria-hidden="true">
+                      <div class="metric-progress-fill fill-green" data-progress="96.3"></div>
+                    </div>
+                  </div>
+                  <div class="metric-bar-item">
+                    <div class="metric-bar-head">
+                      <span class="metric-bar-label">📈 <span data-i18n="beyond.statConv">conversion</span></span>
+                      <span class="metric-bar-value counter-value" data-counter-target="21.6" data-counter-decimals="1" data-counter-percent="true">21.6%</span>
+                    </div>
+                    <div class="metric-progress-track" aria-hidden="true">
+                      <div class="metric-progress-fill fill-pink" data-progress="21.6"></div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
 
             <!-- 4. Hometown Festivities -->
-            <div class="beyond-compact-card accent-lilac fade-in-element">
+            <div class="beyond-compact-card spotlight-card accent-lilac fade-in-element">
               <div class="beyond-card-header">
                 <div class="beyond-card-icon" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
@@ -901,7 +1368,7 @@
 
           <div class="beyond-ai-grid">
             <!-- Card a: This website -->
-            <div class="beyond-compact-card accent-blue fade-in-element">
+            <div class="beyond-compact-card spotlight-card accent-blue fade-in-element" id="beyond-antigravity">
               <div class="beyond-card-header">
                 <div class="beyond-card-icon" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 8 3 3-3 3"/><path d="M14 15h3"/></svg>
@@ -920,7 +1387,7 @@
             </div>
 
             <!-- Card b: RAG assistant (class project) -->
-            <div class="beyond-compact-card accent-lilac fade-in-element">
+            <div class="beyond-compact-card spotlight-card accent-lilac fade-in-element">
               <div class="beyond-card-header">
                 <div class="beyond-card-icon" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
@@ -939,7 +1406,7 @@
             </div>
 
             <!-- Card c: My AI skills -->
-            <div class="beyond-compact-card accent-green fade-in-element">
+            <div class="beyond-compact-card spotlight-card accent-green fade-in-element">
               <div class="beyond-card-header">
                 <div class="beyond-card-icon" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="M2 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="M12 22v-4"/><path d="m19.07 19.07-2.83-2.83"/><path d="M22 12h-4"/><path d="m19.07 4.93-2.83 2.83"/></svg>
@@ -968,7 +1435,7 @@
 
           <div class="beyond-cards-grid">
             <!-- 1. Exchange in Austria -->
-            <div class="beyond-compact-card accent-lilac fade-in-element">
+            <div class="beyond-compact-card spotlight-card accent-lilac fade-in-element">
               <div class="beyond-card-header">
                 <div class="beyond-card-icon" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -979,7 +1446,7 @@
             </div>
 
             <!-- 2. KPMG Women at the Top (with photo) -->
-            <div class="beyond-card photo-card accent-green fade-in-element">
+            <div class="beyond-card photo-card spotlight-card accent-green fade-in-element">
               <div class="featured-photo-wrapper photo-clickable" tabindex="0" role="button" aria-label="View full KPMG event photo">
                 <span class="photo-zoom-badge">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
@@ -1003,7 +1470,7 @@
             </div>
 
             <!-- 3. Writing on LinkedIn -->
-            <div class="beyond-compact-card accent-pink fade-in-element">
+            <div class="beyond-compact-card spotlight-card accent-pink fade-in-element">
               <div class="beyond-card-header">
                 <div class="beyond-card-icon" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
@@ -1027,7 +1494,7 @@
 
           <div class="volunteering-container fade-in-element">
             <!-- Featured Card: Learning & Service Project -->
-            <div class="volunteering-featured-card">
+            <div class="volunteering-featured-card spotlight-card">
               <div class="volunteering-header">
                 <h4 class="volunteering-title" data-i18n="volunteering.featuredTitle">Learning &amp; Service Project · ESIC University · Sep 2024 – May 2026</h4>
               </div>
@@ -1043,7 +1510,7 @@
             </div>
 
             <!-- Smaller Card: Volunteering Days -->
-            <div class="volunteering-small-card">
+            <div class="volunteering-small-card spotlight-card">
               <h4 class="volunteering-small-title" data-i18n="volunteering.smallTitle">Volunteering days · ESIC University</h4>
               <p class="volunteering-small-desc" data-i18n="volunteering.smallDesc">
                 Regular participant in ESIC's one-day volunteering initiatives, including collecting supplies for people affected by the DANA floods in Valencia.
@@ -1086,17 +1553,20 @@
         <!-- Tab Intro Row: Header + Video Player -->
         <div class="tab-intro-row fade-in-element">
           <div class="tab-intro-header">
-            <span class="section-tag green" data-i18n="nav.contact">Contact</span>
-            <h2 class="section-title" id="contactTitle" data-i18n="contact.sectionTitle">Contact &amp; Opportunities</h2>
+            <h2 class="section-title contact-big-title" id="contactTitle" data-i18n="contact.bigTitle">Let's talk</h2>
             <p class="contact-pitch" data-i18n="contact.headline">
-              Let's talk. I'm open to graduate roles in strategy and data consulting in London and Spain, starting June 2027.
+              I'm open to graduate roles in strategy and data consulting in London and Spain, starting June 2027.
             </p>
+            <div class="contact-countdown" id="availabilityCountdown" aria-live="polite">
+              <span class="countdown-dot" aria-hidden="true"></span>
+              <span id="availabilityCountdownText">6 months until I'm available · June 2027</span>
+            </div>
           </div>
           <div class="tab-video-wrapper">
             <div class="video-container">
               <div class="video-header-badge">
                 <span class="video-pulse-dot" aria-hidden="true"></span>
-                <span data-i18n="hero.videoCaption">AI avatar</span>
+                <span data-i18n="contact.videoBadge">Intro · 12s</span>
               </div>
               <video 
                 id="video-contact" 
@@ -1111,22 +1581,25 @@
                 Your browser does not support HTML5 video.
               </video>
             </div>
-            <div class="video-caption" data-i18n="hero.videoCaption">AI avatar</div>
+            <div class="video-caption" data-i18n="contact.videoCaption">Watch: availability &amp; contact (~12s)</div>
           </div>
         </div>
 
         <div class="contact-card-main fade-in-element">
           <div class="contact-channels-grid">
-            <!-- Email -->
-            <a href="mailto:bcereijosilva@gmail.com" class="channel-box">
-              <div class="channel-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              </div>
-              <div class="channel-meta">
-                <span class="channel-label" data-i18n="contact.emailLabel">Email</span>
-                <span class="channel-value" data-i18n="contact.emailValue">bcereijosilva@gmail.com</span>
-              </div>
-            </a>
+            <!-- Email + Copy Button -->
+            <div class="channel-box channel-email-card">
+              <a href="mailto:bcereijosilva@gmail.com" class="channel-email-link">
+                <div class="channel-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </div>
+                <div class="channel-meta">
+                  <span class="channel-label" data-i18n="contact.emailLabel">Email</span>
+                  <span class="channel-value" data-i18n="contact.emailValue">bcereijosilva@gmail.com</span>
+                </div>
+              </a>
+              <button type="button" class="btn-copy-email" id="copyEmailBtn" aria-live="polite" data-i18n="contact.copyEmail">Copy email</button>
+            </div>
 
             <!-- LinkedIn -->
             <a href="https://linkedin.com/in/belen-cereijo-silva-esic" target="_blank" rel="noopener noreferrer" class="channel-box">
@@ -1151,27 +1624,22 @@
             </a>
           </div>
 
-          <!-- CV Download Block (Clean without placeholder alert) -->
+          <!-- CV Download Block (Two clear language options) -->
           <div class="cv-download-card">
             <div class="cv-download-header">
               <div>
                 <h4 class="cv-download-title" data-i18n="contact.cvSectionTitle">Curriculum Vitae</h4>
               </div>
               <div class="cv-actions-row">
-                <a href="assets/CV_Belen_Cereijo_EN.pdf" id="contactCvBtn" class="btn btn-primary" download>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  <span data-i18n="contact.downloadActiveCv">Download CV (English - Active)</span>
+                <a href="assets/CV_Belen_Cereijo_EN.pdf" class="btn btn-primary" download="CV_Belen_Cereijo_EN.pdf">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span data-i18n="contact.downloadEnCv">CV (English)</span>
+                </a>
+                <a href="assets/CV_Belen_Cereijo_ES.pdf" class="btn btn-outline" download="CV_Belen_Cereijo_ES.pdf">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span data-i18n="contact.downloadEsCv">CV (Español)</span>
                 </a>
               </div>
-            </div>
-
-            <div class="cv-actions-row">
-              <a href="assets/CV_Belen_Cereijo_EN.pdf" class="btn btn-outline btn-sm" download>
-                <span data-i18n="contact.downloadEnCv">Download CV in English (PDF)</span>
-              </a>
-              <a href="assets/CV_Belen_Cereijo_ES.pdf" class="btn btn-outline btn-sm" download>
-                <span data-i18n="contact.downloadEsCv">Descargar CV en Español (PDF)</span>
-              </a>
             </div>
           </div>
 
@@ -1186,10 +1654,95 @@
   <!-- Footer -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-content">
-      <div data-i18n="footer.rights">Belén Cereijo Silva · 2026/2027</div>
-      <div data-i18n="footer.builtWith">Designed by me, built with an AI agent in Google Antigravity.</div>
+      <div class="footer-left">
+        <span data-i18n="footer.rights">Belén Cereijo Silva · 2026/2027</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span data-i18n="footer.lastUpdated">Last updated: December 2026</span>
+      </div>
+      <div class="footer-right">
+        <span data-i18n="footer.builtWith">Designed by me, built with an AI agent in Google Antigravity.</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="#beyond-antigravity" class="footer-how-link" data-i18n="footer.howBuilt">How I built this site</a>
+      </div>
     </div>
   </footer>
+
+  <!-- Recruiter View (30s Executive Summary) Modal -->
+  <div id="recruiterModal" class="recruiter-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="recruiterModalTitle">
+    <div class="recruiter-backdrop" id="recruiterBackdrop"></div>
+    <div class="recruiter-dialog" role="document">
+      <div class="recruiter-header">
+        <div>
+          <span class="section-tag blue" data-i18n="recruiter.badge">30-SECOND BRIEF</span>
+          <h2 class="recruiter-title" id="recruiterModalTitle" data-i18n="recruiter.title">Recruiter View · Belén Cereijo Silva</h2>
+          <p class="recruiter-subtitle" data-i18n="recruiter.subtitle">Business Administration &amp; Data Science · Consulting Candidate</p>
+        </div>
+        <button type="button" class="recruiter-close" id="recruiterCloseBtn" aria-label="Close recruiter view" data-i18n-attr="aria-label:recruiter.closeAria">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="recruiter-body">
+        <div class="recruiter-grid">
+          <div class="recruiter-item accent-green">
+            <div class="recruiter-item-label" data-i18n="recruiter.availabilityLabel">Availability</div>
+            <div class="recruiter-item-value" data-i18n="recruiter.availabilityVal">June 2027 · Madrid · Open to strategy and data consulting roles in London and Spain</div>
+          </div>
+          <div class="recruiter-item accent-blue">
+            <div class="recruiter-item-label" data-i18n="recruiter.gpaLabel">Academic Track &amp; GPA</div>
+            <div class="recruiter-item-value" data-i18n="recruiter.gpaVal">9.61/10 GPA (BA Business Administration + Data Science minor, ESIC University) · Excellence Award · Honour Roll · 18 distinctions · Exchange at IMC Krems (Austria)</div>
+          </div>
+          <div class="recruiter-item accent-lilac">
+            <div class="recruiter-item-label" data-i18n="recruiter.internshipLabel">Consulting Internship</div>
+            <div class="recruiter-item-value" data-i18n="recruiter.internshipVal">Management Solutions (Jul 2025 – Mar 2026) · Strategic Data Analyst Intern for a Tier-1 Spanish bank (AWS A/B test, millions of records) · Full-time offer conditional on degree completion</div>
+          </div>
+          <div class="recruiter-item accent-pink">
+            <div class="recruiter-item-label" data-i18n="recruiter.languagesLabel">Languages</div>
+            <div class="recruiter-item-value" data-i18n="recruiter.languagesVal">Spanish (native) · English (C2) · German (beginner)</div>
+          </div>
+        </div>
+
+        <div class="recruiter-skills-block">
+          <div class="recruiter-item-label" data-i18n="recruiter.skillsLabel">Top Skills</div>
+          <div class="recruiter-skills-list" data-i18n="recruiter.skillsList">
+            <span class="tag-pill accent-blue">Financial modelling</span>
+            <span class="tag-pill accent-pink">Advanced Excel (Expert)</span>
+            <span class="tag-pill accent-blue">Python</span>
+            <span class="tag-pill accent-green">SQL &amp; PySpark</span>
+            <span class="tag-pill accent-lilac">ML (scikit-learn)</span>
+            <span class="tag-pill accent-blue">AWS (S3, Athena)</span>
+            <span class="tag-pill accent-green">Azure (AZ-900, AI-900)</span>
+            <span class="tag-pill accent-lilac">A/B testing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="recruiter-footer">
+        <a href="assets/CV_Belen_Cereijo_EN.pdf" id="recruiterCvBtn" class="btn btn-primary btn-sm" download="CV_Belen_Cereijo_EN.pdf">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="recruiter.btnCv">Download CV</span>
+        </a>
+        <a href="https://linkedin.com/in/belen-cereijo-silva-esic" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <span data-i18n="recruiter.btnLinkedIn">LinkedIn</span>
+        </a>
+        <a href="mailto:bcereijosilva@gmail.com" class="btn btn-outline btn-sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span data-i18n="recruiter.btnEmail">Email</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Easter Egg Canvas & Toast -->
+  <canvas id="easterConfettiCanvas" class="easter-confetti-canvas" aria-hidden="true"></canvas>
+  <div id="easterToast" class="easter-toast" role="status" aria-live="polite" hidden>
+    <div class="easter-toast-content">
+      <span class="easter-toast-text" data-i18n="easter.message">You found the hidden detail 👀 — curious people are my favourite.</span>
+      <a href="mailto:bcereijosilva@gmail.com" class="easter-toast-link" data-i18n="easter.cta">Let's talk →</a>
+    </div>
+    <button type="button" class="easter-toast-close" id="easterToastClose" aria-label="Close message">×</button>
+  </div>
 
   <!-- Image Lightbox Modal -->
   <div id="imageLightbox" class="lightbox-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Image Preview">
