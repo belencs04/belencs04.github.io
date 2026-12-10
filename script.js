@@ -837,7 +837,7 @@ function launchConfetti() {
   canvas.height = height * dpr;
   ctx.scale(dpr, dpr);
 
-  const colors = ['#F8D7E3', '#D7EAF8', '#E3F8D7', '#E8DFF5', '#3B82F6', '#EC4899', '#10B981'];
+  const colors = ['#F8D7E3', '#EFE4D6', '#E3F8D7', '#E8DFF5', '#8C6239', '#EC4899', '#10B981'];
   const particles = Array.from({ length: 75 }, () => ({
     x: Math.random() * width,
     y: -15 - Math.random() * 140,
@@ -1074,8 +1074,8 @@ function initHeroNetworkCanvas() {
     ctx.clearRect(0, 0, width, height);
 
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    const nodeColor = isDark ? 'rgba(96, 165, 250, 0.34)' : 'rgba(59, 130, 246, 0.24)';
-    const lineRgb = isDark ? '147, 197, 253' : '59, 130, 246';
+    const nodeColor = isDark ? 'rgba(212, 180, 148, 0.34)' : 'rgba(140, 98, 57, 0.24)';
+    const lineRgb = isDark ? '212, 180, 148' : '140, 98, 57';
     const maxDist = 145;
 
     for (let i = 0; i < nodes.length; i++) {
